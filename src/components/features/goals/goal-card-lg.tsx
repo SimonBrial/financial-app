@@ -1,7 +1,6 @@
-import { View, StyleSheet } from "react-native";
+import { View } from "react-native";
 import useTheme from "../../../hooks/useTheme";
 import Typography from "../../ui/typography";
-import { LinearGradient } from "expo-linear-gradient";
 import Badge from "../../ui/badge";
 //import Button from "../../ui/button-own";
 import { Button } from "../../ui/button";
@@ -16,15 +15,15 @@ import { Icon } from "../../unused/shadcn-primitives/icon";
 import CircularProgress from "../../charts/progress-donut";
 import { GoalLgProps } from "../../../types/interface";
 import { Text } from "../../ui/text";
-import { FileSearchCorner, Medal } from "lucide-react-native";
+import { FileSearchCorner, Medal, Plus, Info } from "lucide-react-native";
 
 export default function GoalCardLg({ title, status }: GoalLgProps) {
-  const { sizes, globalStyles, complete, theme, inProgress, isDark } =
+  const { sizes, globalStyles, complete, inProgress, isDark } =
     useTheme();
   if (status === "Completed") {
     return (
       <View
-        className={`w-full rounded-[20] p-8 flex-col justify-between items-center ${isDark ? "bg-bgContainerDark" : "bg-slate-50"}`}
+        className={`w-full rounded-[20] p-8 flex-col justify-between items-center ${isDark ? "border border-zinc-700 bg-bgContainerDark" : "border border-white bg-slate-50"}`}
       >
         <View className="flex-row justify-between items-center gap-5 w-full">
           <View className="w-1/2">
@@ -34,32 +33,29 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
             >
               <Badge text="Category" color="gray" type="filled" size="sm" />
               <Badge
-                text="Category"
+                text="Complete"
                 color={complete.c100}
                 iconLeft={"check-circle"}
                 type="ghost"
                 size="sm"
+                textStyle={{ fontWeight: "bold" }}
               />
             </View>
             <Text
-              className={`text-2xl font-bold my-0 ${isDark ? "text-zinc-900" : "text-black"}`}
+              className={`text-2xl font-bold my-0 pb-2 ${isDark ? "text-white" : "text-black"}`}
             >
               {title}
             </Text>
             <Button
-              //text="Details"
               size="lg"
-              //fullWidth
               variant="outline"
-              //color={complete.c100}
-              // containerStyle={{ marginTop: 24 }}
-              //iconLeft={"text-box-search-outline"}
+              className="border border-completed flex-row justify-center items-center gap-2 rounded-lg"
             >
-              <Icon as={FileSearchCorner} />
-              <Text variant="p">Details</Text>
+              <Icon className="text-completed" as={FileSearchCorner} />
+              <Text className="text-completed">Details</Text>
             </Button>
           </View>
-          <View className="w-[100px] h-[100px] bg-[#17C96433] items-center justify-center rounded-full border border-[#17C964]">
+          <View className="w-[100px] h-[100px] bg-completed/20 items-center justify-center rounded-full border border-[#17C964]">
             <Canvas
               style={{
                 flex: 1,
@@ -77,23 +73,16 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
                   c={vec(50, 50)}
                   r={50}
                   colors={[
-                    "transparent",
-                    "transparent",
-                    "transparent",
-                    "transparent",
-                    "transparent",
-                    "transparent",
                     complete.c100,
                     complete.c80,
                     complete.c60,
                     complete.c40,
                     complete.c20,
-                    "transparent",
                   ]}
                 />
               </Rect>
             </Canvas>
-            <View className="p-3 bg-[#17C964] rounded-full">
+            <View className="p-3 bg-completed rounded-full">
               <Icon as={Medal} color="white" size={50} />
             </View>
           </View>
@@ -103,18 +92,8 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
   }
   if (status === "New") {
     return (
-      <LinearGradient
-        colors={[globalStyles.bgContainerStart, globalStyles.bgContainerEnd]}
-        style={[
-          stylesDefault.backgroundContainer,
-          {
-            borderWidth: 1,
-            borderColor: globalStyles.borderContainer,
-          },
-        ]}
-        locations={[0.1, 1.0]}
-        start={{ x: 0, y: 0.0 }}
-        end={{ x: 1, y: 0 }}
+      <View
+        className={`w-full rounded-[20] p-8 flex-col justify-between items-center ${isDark ? "border border-zinc-700 bg-bgContainerDark" : "border border-white bg-slate-50"}`}
       >
         <View style={{ flexDirection: "row", gap: 20, width: "100%" }}>
           <View style={{ width: "50%" }}>
@@ -123,9 +102,10 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
               <Badge
                 text="New"
                 color={"#6D0DD3"}
-                iconLeft={"diamond"}
+                iconLeft={"lightbulb"}
                 type="ghost"
                 size="sm"
+                textStyle={{ fontWeight: "bold" }}
               />
             </View>
             <Typography
@@ -151,6 +131,8 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
               strokeWidth={10}
               text={`20%`}
               progressPercent={20}
+              color={"rgba(109, 13, 211, 1)"}
+              bgColor={"rgba(109, 13, 211, 0.2)"}
             />
             <Canvas
               style={{
@@ -173,12 +155,9 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
                     "transparent",
                     "transparent",
                     "transparent",
-                    theme.t40,
-                    theme.t60,
-                    theme.t80,
-                    theme.t60,
-                    theme.t40,
-                    theme.t20,
+                  "rgba(109, 13, 211, 0.6)",
+                    "rgba(109, 13, 211, 0.8)",
+                    "rgba(109, 13, 211, 1)",
                     "transparent",
                   ]}
                 />
@@ -193,45 +172,31 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
           /> */}
           </View>
         </View>
-        <View style={{ flexDirection: "row", gap: 10, marginTop: 10 }}>
+        <View className="flex-row gap-2.5 pt-6">
           <Button
             //text="Add"
             size="lg"
-            variant="default"
-            //color={theme.t100}
-            //containerStyle={{ marginTop: 24, flex: 1 }}
-            //iconLeft={"add"}
-            //library="Ionicons"
+            variant="outline"
+            className="w-1/2 rounded-xl border border-[#6D0DD3] bg-[#6D0DD3]/20"
           >
-            <Text>Add</Text>
+            <Icon as={Plus} className="text-[#6D0DD3] size-5" />
+            <Text className="text-[#6D0DD3] text-md ">Add</Text>
           </Button>
           <Button
-            //text="Details"
             size="lg"
             variant="outline"
-            //color={theme.t100}
-            //ontainerStyle={{ marginTop: 24, flex: 1 }}
-            //iconLeft={"text-box-search-outline"}
+            className="w-1/2 rounded-xl border border-[#6D0DD3] "
           >
-            <Text>Details</Text>
+            <Icon as={Info} className="text-[#6D0DD3] size-5" />
+            <Text className="text-[#6D0DD3] text-md">Details</Text>
           </Button>
         </View>
-      </LinearGradient>
+      </View>
     );
   }
   return (
-    <LinearGradient
-      colors={[globalStyles.bgContainerStart, globalStyles.bgContainerEnd]}
-      style={[
-        stylesDefault.backgroundContainer,
-        {
-          borderWidth: 1,
-          borderColor: globalStyles.borderContainer,
-        },
-      ]}
-      locations={[0.1, 1.0]}
-      start={{ x: 0, y: 0.0 }}
-      end={{ x: 1, y: 0 }}
+    <View
+      className={`flex-1 justify-start rounded-[20] p-8 ${isDark ? "border border-zinc-700 bg-bgContainerDark" : "border border-white bg-slate-50"} `}
     >
       <View style={{ flexDirection: "row", gap: 20, width: "100%" }}>
         <View style={{ width: "50%" }}>
@@ -240,18 +205,16 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
             <Badge
               text="In Progress"
               color={inProgress.p100}
-              iconLeft={"timer-sand"}
+              iconLeft={"loader"}
               type="ghost"
               size="sm"
             />
           </View>
-          <Typography
-            fontSize={sizes.xxl}
-            bold
-            customStyles={{ color: globalStyles.text }}
+          <Text
+            className={`text-2xl font-bold my-0 pb-2 ${isDark ? "text-white" : "text-black"}`}
           >
             {title}
-          </Typography>
+          </Text>
         </View>
         <View
           style={{
@@ -268,6 +231,8 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
             strokeWidth={10}
             text={`20%`}
             progressPercent={20}
+            color={inProgress.p100}
+            bgColor={inProgress.p20}
           />
           <Canvas
             style={{
@@ -290,12 +255,12 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
                   "transparent",
                   "transparent",
                   "transparent",
-                  theme.t40,
-                  theme.t60,
-                  theme.t80,
-                  theme.t60,
-                  theme.t40,
-                  theme.t20,
+                  inProgress.p40,
+                  inProgress.p60,
+                  inProgress.p80,
+                  inProgress.p60,
+                  inProgress.p40,
+                  inProgress.p20,
                   "transparent",
                 ]}
               />
@@ -310,48 +275,25 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
           /> */}
         </View>
       </View>
-      <View style={{ flexDirection: "row", gap: 10, marginTop: 10 }}>
+      <View className="flex-row gap-2.5 pt-6">
         <Button
           //text="Add"
           size="lg"
-          variant="default"
-          //color={theme.t100}
-          //containerStyle={{ marginTop: 24, flex: 1 }}
-          //iconLeft={"add"}
-          //library="Ionicons"
+          variant="outline"
+          className="w-1/2 rounded-xl border border-inProgress bg-inProgress/20"
         >
-          <Text>Add</Text>
+          <Icon as={Plus} className="text-inProgress size-5" />
+          <Text className="text-inProgress text-md ">Add</Text>
         </Button>
         <Button
-          // text="Details"
           size="lg"
-          variant="default"
-          // color={theme.t100}
-          // containerStyle={{ marginTop: 24, flex: 1 }}
-          // iconLeft={"text-box-search-outline"}
+          variant="outline"
+          className="w-1/2 rounded-xl border border-inProgress"
         >
-          <Text>Details</Text>
+          <Icon as={Info} className="text-inProgress size-5" />
+          <Text className="text-inProgress text-md">Details</Text>
         </Button>
       </View>
-    </LinearGradient>
+    </View>
   );
 }
-
-const stylesDefault = StyleSheet.create({
-  containerCard: {
-    width: "100%",
-    height: 200,
-    borderRadius: 20,
-  },
-  backgroundContainer: {
-    //position: "absolute",
-    width: "100%",
-    borderRadius: 20,
-    paddingVertical: 32,
-    paddingHorizontal: 32,
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-});

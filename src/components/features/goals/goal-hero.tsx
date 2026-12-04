@@ -1,29 +1,29 @@
-import { TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import useTheme from "../../../hooks/useTheme";
-import Collapsible from "react-native-collapsible";
-import { useState } from "react";
 import { Canvas, RadialGradient, Rect, vec } from "@shopify/react-native-skia";
 import { Icon } from "@/components/unused/shadcn-primitives/icon";
-import { Medal, ChevronDown, ChevronUp } from "lucide-react-native";
+import { Medal } from "lucide-react-native";
 import Badge from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 
 export default function GoalHero() {
   const { inProgress, complete, theme, isDark } = useTheme();
-  const [isCollapsed, setIsCollapsed] = useState(true);
-
-  const toggleCollapsible = () => {
-    setIsCollapsed(!isCollapsed);
-  };
+  {
+    /*const [accordionValue, setAccordionValue] = useState<string | undefined>(
+    undefined,
+  )
+*/
+  }
+  //const isExpanded = accordionValue === "recently-completed";
 
   return (
     <View
-      className={`flex-1 justify-start rounded-[20] shadow p-5 ${isDark ? "border border-zinc-700 bg-bgContainerDark" : "border border-white bg-slate-50"} `}
+      className={`w-full justify-start rounded-[20] p-5 ${isDark ? "border border-zinc-700 bg-bgContainerDark" : "border border-white bg-slate-50"} `}
     >
       <View
-        className={`w-full flex-1 flex-row items-center justify-evenly gap-5 relative pb-8 ${isDark ? "border-b border-b-zinc-700" : "border-b border-b-slate-200 "}`}
+        className={`w-full flex-row items-center justify-evenly gap-5 relative pb-1`}
       >
-        <View className="h-[120px] w-[120px] bg-[#006DFF33] items-center justify-center rounded-full border border-[#006DFF]">
+        <View className="h-[120px] w-[120px] bg-theme/20 items-center justify-center rounded-full border border-[">
           <Canvas
             style={{
               flex: 1,
@@ -93,67 +93,78 @@ export default function GoalHero() {
           </View>
         </View>
       </View>
-      <View className="w-full">
-        <TouchableOpacity
-          onPress={toggleCollapsible}
-          className={`w-full flex-row items-center justify-between pt-4 ${!isCollapsed ? "pb-4" : "pb-0"}`}
-        >
-          <Text
-            className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}
-          >
-            Recently Completed
-          </Text>
-          <Icon as={isCollapsed ? ChevronDown : ChevronUp} />
-        </TouchableOpacity>
-        <Collapsible collapsed={isCollapsed} align="center" duration={300}>
-          <View className="w-full flex-col gap-2 pt-2">
+
+      {/* Colapsable */}
+      {/* 
+
+      <Accordion
+        className="w-full"
+        type="single"
+        collapsible
+        value={accordionValue}
+        onValueChange={setAccordionValue}
+      >
+        <AccordionItem value="recently-completed" className="border-b-0">
+          <AccordionTrigger className="px-0 py-4">
             <View className="w-full flex-row items-center justify-between">
-              <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
-                Toggle Content
+              <Text
+                className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}
+              >
+                Recently Completed
               </Text>
-              <Badge
-                text="Complete"
-                size="md"
-                color={complete.c100}
-                iconLeft={"check-circle"}
-              />
+              <Icon as={isExpanded ? ChevronUp : ChevronDown} />
             </View>
-            <View className="w-full flex-row items-center justify-between">
-              <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
-                Toggle Content
-              </Text>
-              <Badge
-                text="Complete"
-                size="md"
-                color={complete.c100}
-                iconLeft={"check-circle"}
-              />
+          </AccordionTrigger>
+          <AccordionContent className="px-0 pb-0">
+            <View className="w-full flex-col gap-2 pt-2">
+              <View className="w-full flex-row items-center justify-between">
+                <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
+                  Toggle Content
+                </Text>
+                <Badge
+                  text="Complete"
+                  size="md"
+                  color={complete.c100}
+                  iconLeft={"check-circle"}
+                />
+              </View>
+              <View className="w-full flex-row items-center justify-between">
+                <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
+                  Toggle Content
+                </Text>
+                <Badge
+                  text="Complete"
+                  size="md"
+                  color={complete.c100}
+                  iconLeft={"check-circle"}
+                />
+              </View>
+              <View className="w-full flex-row items-center justify-between">
+                <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
+                  Toggle Content
+                </Text>
+                <Badge
+                  text="Complete"
+                  size="md"
+                  color={complete.c100}
+                  iconLeft={"check-circle"}
+                />
+              </View>
+              <View className="w-full flex-row items-center justify-between">
+                <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
+                  Toggle Content
+                </Text>
+                <Badge
+                  text="Complete"
+                  size="md"
+                  color={complete.c100}
+                  iconLeft={"check-circle"}
+                />
+              </View>
             </View>
-            <View className="w-full flex-row items-center justify-between">
-              <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
-                Toggle Content
-              </Text>
-              <Badge
-                text="Complete"
-                size="md"
-                color={complete.c100}
-                iconLeft={"check-circle"}
-              />
-            </View>
-            <View className="w-full flex-row items-center justify-between">
-              <Text className={`${isDark ? "text-white" : "text-slate-900"}`}>
-                Toggle Content
-              </Text>
-              <Badge
-                text="Complete"
-                size="md"
-                color={complete.c100}
-                iconLeft={"check-circle"}
-              />
-            </View>
-          </View>
-        </Collapsible>
-      </View>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>*/}
     </View>
   );
 }

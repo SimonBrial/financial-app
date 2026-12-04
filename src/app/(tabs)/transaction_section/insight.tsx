@@ -54,7 +54,7 @@ export default function Insight() {
     (sum, p) => sum + p,
     0,
   );
-
+  
   // Normalizar de vuelta a 1 (re-escalado matemático)
   finalProportions = finalProportions.map((p) => p / finalProportionsSumRaw);
 
@@ -73,7 +73,7 @@ export default function Insight() {
           <Typography
             bold
             fontSize={sizes.xl}
-            customStyles={{ color: globalStyles.text }}
+            customStyles={{ color: "red" }}
           >
             {globalPercentage}%
           </Typography>
@@ -141,11 +141,11 @@ export default function Insight() {
               decimals={decimals}
               gap={0.03}
               radius={110}
-              strokeWidth={14}
+              strokeWidth={15}
               outerStrokeWidth={20}
               selectedIndex={selectedIndex}
             />
-            <View style={StyleSheet.absoluteFillObject}>
+            <View /* style={StyleSheet.absoluteFillObject} */>
               <View
                 style={{
                   flex: 1,

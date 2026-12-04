@@ -7,6 +7,8 @@ module.exports = {
       colors: {
         bgAppLight: "#E5E8EF",
         theme: "#006DFF",
+        inProgress: "#FFBF00",
+        completed: "#17C964",
         bgContainerDark: "#100F14",
       },
     },

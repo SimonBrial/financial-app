@@ -3,6 +3,7 @@ import { View, StyleSheet } from "react-native";
 
 import DonutPath from "./donut-path";
 import { DonutChartProps } from "../../types/interface";
+import useTheme from "@/hooks/useTheme"
 
 export default function DonutChart({
   outerStrokeWidth,
@@ -16,6 +17,7 @@ export default function DonutChart({
 }: DonutChartProps) {
   const innerRadius = radius - outerStrokeWidth / 2;
   const path = Skia.Path.Circle(radius, radius, innerRadius);
+  const { isDark } = useTheme();
 
   return (
     <View style={styles.container}>
@@ -23,7 +25,7 @@ export default function DonutChart({
         {/* Fondo gris de los anillos no completados */}
         <Path
           path={path}
-          color="#313035"
+          color={"transparent"}
           style="stroke"
           strokeJoin="round"
           strokeWidth={outerStrokeWidth}

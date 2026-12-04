@@ -1,4 +1,3 @@
-import React from "react";
 import { Switch, Platform, StyleSheet } from "react-native";
 import useTheme from "@/hooks/useTheme";
 
@@ -16,11 +15,11 @@ interface CustomSwitchProps {
  * evitando tirones o congelamientos al cambiar temas globales.
  */
 export function CustomSwitch({
-  checked,
-  onCheckedChange,
   disabled = false,
+  onCheckedChange,
+  checked,
 }: CustomSwitchProps) {
-  const { theme, globalStyles, isDark } = useTheme();
+  const { theme, isDark } = useTheme();
 
   return (
     <Switch

@@ -1,6 +1,5 @@
 import {
   KeyboardAvoidingView,
-  TouchableOpacity,
   StyleSheet,
   StatusBar,
   TextInput,
@@ -9,15 +8,14 @@ import {
 } from "react-native";
 import { useState } from "react";
 import { useRouter } from "expo-router";
-import Logo from "../components/logo";
 import BackgroundShapeLayout from "../components/background-shape-layout";
 import Button from "../components/ui/button-own";
 import Icon from "../components/ui/icon";
 import useTheme from "../hooks/useTheme";
-import Typography from "../components/ui/typography";
+import { LogoHeader } from "@/components/ui/logo-header";
 
 export default function Login() {
-  const { globalStyles, theme, isDark, toggleTheme } = useTheme();
+  const { globalStyles, theme, isDark } = useTheme();
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -28,34 +26,6 @@ export default function Login() {
       router.push("/pin-screen");
     }
   };
-
-  const LogoHeader = () => (
-    <View style={styles.headerContainer}>
-      <TouchableOpacity
-        onPress={toggleTheme}
-        style={{ position: "absolute", top: -40, right: -20, padding: 10 }}
-      >
-        <Icon
-          name={isDark ? "sunny" : "moon"}
-          library="Ionicons"
-          size={24}
-          color={isDark ? "#000000" : "#000"}
-        />
-      </TouchableOpacity>
-      <Logo />
-      <View style={{ alignItems: "center", marginTop: 20 }}>
-        <Typography fontSize={26} bold>
-          Welcome Back!
-        </Typography>
-        <Typography
-          fontSize={14}
-          customStyles={{ color: isDark ? "#00bcd4" : theme.t100 }}
-        >
-          Welcome back we missed you
-        </Typography>
-      </View>
-    </View>
-  );
 
   return (
     <View style={{ flex: 1, backgroundColor: globalStyles.background }}>
@@ -69,7 +39,7 @@ export default function Login() {
         <View style={styles.content}>
           <LogoHeader />
 
-          <BackgroundShapeLayout />
+          {/* <BackgroundShapeLayout /> */}
 
           <View style={styles.formContainer}>
             <View

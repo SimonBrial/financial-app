@@ -1,12 +1,7 @@
 import useTheme from "../hooks/useTheme";
 import { TouchableOpacity, View, ActivityIndicator } from "react-native";
 import { Icon } from "./unused/shadcn-primitives/icon";
-import {
-  EllipsisVertical,
-  ChartColumnBig,
-  LucideIcon,
-  RotateCcw,
-} from "lucide-react-native";
+import { ChartColumnBig, LucideIcon, RotateCcw } from "lucide-react-native";
 import { Button } from "./ui/button";
 import { Text } from "./ui/text";
 import {

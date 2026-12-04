@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   progressBarTrack: {
-    ...StyleSheet.absoluteFillObject,
+    //...StyleSheet.absoluteFillObject,
     borderRadius: 3,
   },
   progressBarFill: {
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
   backgroundContainer: {
     //position: "absolute",
     width: "100%",
-    borderRadius: 8,
+    borderRadius: 20,
     paddingVertical: 20,
     paddingHorizontal: 20,
     display: "flex",

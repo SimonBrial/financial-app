@@ -6,6 +6,7 @@ import { useTransactionStore } from "../../../stores/useTransactionStore";
 import dayjs from "dayjs";
 import calendar from "dayjs/plugin/calendar";
 import "dayjs/locale/en";
+import { Text } from "../../../components/ui/text";
 
 // Esta configuración se hace una sola vez en el archivo principal de tu app
 dayjs.extend(calendar);
@@ -35,7 +36,7 @@ export const getCustomFormat = (dateString: string): string => {
 // Retorna: "MONDAY 23 MAR 2026"
 
 export default function Records() {
-  const { globalStyles, sizes } = useTheme();
+  const { isDark, sizes } = useTheme();
   const { transactions } = useTransactionStore();
 
   const grouped = transactions.reduce(
@@ -80,18 +81,30 @@ export default function Records() {
         ItemSeparatorComponent={() => <View style={{ height: sizes.sm }} />}
         // 3. Renderizamos los encabezados de cada sección (Las fechas)
         renderSectionHeader={({ section: { title } }) => (
-          <Typography
+          <View
+            className={`px-5 pt-4 pb-2 text-sm font-bold ${isDark ? "bg-zinc-950 opacity-80" : "bg-bgAppLight opacity-80"}`}
+          >
+            <Text
+              className={`text-sm font-bold ${isDark ? "text-white" : "text-gray-600"}`}
+            >
+              {getFriendlyDate(title)}
+            </Text>
+          </View>
+        )}
+        /* <Typography
             customStyles={{
               color: globalStyles.subtitle,
               paddingLeft: sizes.sm,
               paddingTop: sizes.md,
               paddingBottom: sizes.xs,
-              backgroundColor: "transparent", // Importante para que no se superponga raro al hacer scroll
+              backgroundColor: {isDark ? "bg-zinc-950" : "bg-bgAppLight"}, // Importante para que no se superponga raro al hacer scroll
+              opacity: 0.9,
+
+              // className={`flex-1 ${isDark ? "bg-zinc-950" : "bg-bgAppLight"}`}
             }}
           >
             {getFriendlyDate(title)}
-          </Typography>
-        )}
+          </Typography> */
         // 4. LA SOLUCIÓN AL CORTE: Espacio extra al final de la lista
         contentContainerStyle={{
           paddingBottom: 10, // Ajusta este valor (80, 100, 120) según el alto de tu menú inferior

@@ -10,6 +10,8 @@ import { CircularProgressProps } from "../../types/interface";
 
 export default function CircularProgress(props: CircularProgressProps) {
   const { theme, isDark } = useTheme();
+  const color = props.color ? props.color : theme.t100;
+  const bgColor = props.bgColor ? props.bgColor : theme.t20;
   const { size, strokeWidth, text } = props;
   const radius = (size - strokeWidth) / 2;
   const circum = radius * 2 * Math.PI;
@@ -19,7 +21,7 @@ export default function CircularProgress(props: CircularProgressProps) {
     <View>
       <Svg width={size + 5} height={size + 5} viewBox={`0 0 ${size} ${size}`}>
         <Circle
-          stroke={theme.t20}
+          stroke={bgColor}
           fill="none"
           cx={size / 2}
           cy={size / 2}
@@ -29,7 +31,7 @@ export default function CircularProgress(props: CircularProgressProps) {
 
         {/* Progress Circle */}
         <Circle
-          stroke={theme.t100}
+          stroke={color}
           fill="none"
           cx={size / 2}
           cy={size / 2}

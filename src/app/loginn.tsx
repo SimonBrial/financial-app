@@ -11,14 +11,14 @@ import BackgroundShapeLayout from "../components/background-shape-layout";
 import Button from "../components/ui/button-own";
 import useTheme from "../hooks/useTheme";
 import Typography from "../components/ui/typography";
+import { LogoHeader } from "@/components/ui/logo-header"
 
 export default function Loginn() {
-  const { globalStyles, theme, isDark, toggleTheme } = useTheme();
+  const { globalStyles, theme, isDark } = useTheme();
   const router = useRouter();
 
   const handleLogin = () => router.push("/home");
-
-  const LogoHeader = () => (
+  /*const LogoHeader = () => (
     <View style={styles.headerContainer}>
       <Logo />
       <View style={{ alignItems: "center", marginTop: 20 }}>
@@ -33,7 +33,8 @@ export default function Loginn() {
         </Typography>
       </View>
     </View>
-  );
+  );*/
+
 
   return (
     <View style={{ flex: 1, backgroundColor: globalStyles.background }}>

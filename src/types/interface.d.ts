@@ -84,6 +84,8 @@ interface CircularProgressProps {
   strokeWidth: number;
   text?: string;
   textSize?: number;
+  color?: string;
+  bgColor?: string;
 }
 
 interface DonutChartData {

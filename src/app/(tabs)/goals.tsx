@@ -13,7 +13,7 @@ type GoalFilter = "All" | "Completed" | "In Progress"; //| "Deleted" | "Future";
 
 export default function Goals() {
   const [activeFilter, setActiveFilter] = useState<GoalFilter>("All");
-  const { theme, isDark } = useTheme();
+  const { isDark } = useTheme();
   return (
     <GlobalContainer
       header={

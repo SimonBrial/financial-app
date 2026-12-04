@@ -41,6 +41,7 @@ export const exchangeRates: ExchangeRate[] = [
     exchangeName: "official",
     value: 238.84,
     todayDate: dt.toLocaleDateString(),
+    
   },
   {
     exchangeName: "average",

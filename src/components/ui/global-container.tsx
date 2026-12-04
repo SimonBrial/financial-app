@@ -3,11 +3,9 @@ import {
   useSafeAreaInsets,
   SafeAreaView,
 } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
 import { cssInterop } from "nativewind";
 import useTheme from "../../hooks/useTheme";
 import { useState, useCallback } from "react";
-import { BlurView } from "expo-blur";
 
 cssInterop(SafeAreaView, {
   className: "style",

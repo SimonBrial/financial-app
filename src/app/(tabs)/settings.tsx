@@ -1,28 +1,25 @@
 import { TouchableOpacity, View, ScrollView, StyleSheet } from "react-native";
 import GlobalContainer from "../../components/ui/global-container";
-import Typography from "../../components/ui/typography";
 import useTheme from "../../hooks/useTheme";
 import TitleCustom from "../../components/title-custom";
 import Avatar from "../../components/ui/avatar";
 import Badge from "../../components/ui/badge";
-import Icon from "../../components/ui/icon";
 import { useRouter } from "expo-router";
-import CustomSwitch from "../../components/ui/custom-switch";
-import React from "react";
 import * as Haptics from "expo-haptics";
-import { Settings as SettingsIcon } from "lucide-react-native";
+import { Text } from "../../components/ui/text";
 import {
+  Settings as SettingsIcon,
   ChevronRight,
-  User,
-  PenLine,
-  Bell,
-  Moon,
-  Info,
   HelpCircle,
+  PenLine,
   Trash2,
   LogOut,
+  User,
+  Bell,
+  Moon,
 } from "lucide-react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import { CustomSwitch } from "@/components/ui/custom-switch";
 
 interface SettingsItem {
   label: string;
@@ -32,7 +29,7 @@ interface SettingsItem {
 }
 
 export default function Settings() {
-  const { inProgress, sizes, theme, isDark, toggleTheme, globalStyles, danger } =
+  const { inProgress, sizes, isDark, toggleTheme, globalStyles, danger } =
     useTheme();
   const router = useRouter();
 
@@ -72,7 +69,7 @@ export default function Settings() {
   ];
 
   const otherOptions: SettingsItem[] = [
-    { label: "Abaout app", icon: User, type: "navigate" },
+    { label: "About app", icon: User, type: "navigate" },
     { label: "Help/FAQ", icon: HelpCircle, type: "navigate" },
     { label: "Deactivate my account", icon: Trash2, type: "danger" },
   ];
@@ -80,7 +77,7 @@ export default function Settings() {
   const renderSettingsRow = (
     item: SettingsItem,
     index: number,
-    isLast: boolean
+    isLast: boolean,
   ) => {
     const isDanger = item.type === "danger";
     const isSwitch = item.type === "switch";
@@ -91,7 +88,10 @@ export default function Settings() {
       <View
         style={[
           styles.settingsRow,
-          !isLast && { borderBottomWidth: 1, borderBottomColor: separatorColor },
+          !isLast && {
+            borderBottomWidth: 1,
+            borderBottomColor: separatorColor,
+          },
         ]}
       >
         <View style={styles.rowLeft}>
@@ -99,27 +99,16 @@ export default function Settings() {
             style={[
               styles.iconContainer,
               {
-                backgroundColor: isDanger
-                  ? isDark
-                    ? "rgba(243, 18, 96, 0.15)"
-                    : "rgba(243, 18, 96, 0.1)"
-                  : "transparent",
+                backgroundColor: "transparent",
                 borderRadius: 8,
               },
             ]}
           >
-            <item.icon
-              size={20}
-              color={rowIconColor}
-              strokeWidth={1.8}
-            />
+            <item.icon size={20} color={rowIconColor} strokeWidth={1.8} />
           </View>
-          <Typography
-            fontSize={15}
-            customStyles={{ color: rowTextColor }}
-          >
+          <Text className={"text-base"} style={{ color: rowTextColor }}>
             {item.label}
-          </Typography>
+          </Text>
         </View>
         <View style={styles.rowRight}>
           {isSwitch ? (
@@ -132,11 +121,7 @@ export default function Settings() {
     );
 
     if (isSwitch) {
-      return (
-        <View key={`${item.label}-${index}`}>
-          {content}
-        </View>
-      );
+      return <View key={`${item.label}-${index}`}>{content}</View>;
     }
 
     return (
@@ -186,12 +171,9 @@ export default function Settings() {
               />
             </View>
             <View style={styles.profileText}>
-              <Typography
-                fontSize={17}
-                variant="SemiBold"
-              >
+              <Text className={"text-lg font-semibold text-white"}>
                 Simon Briceño
-              </Typography>
+              </Text>
               <Badge
                 iconLeft={"crown"}
                 library="MaterialCommunityIcons"
@@ -204,17 +186,14 @@ export default function Settings() {
         </TouchableOpacity>
 
         {/* "Other Settings" Label */}
-        <Typography
-          fontSize={14}
-          customStyles={{
+        <Text
+          className={"text-sm mt-5 mb-3 ml-1"}
+          style={{
             color: subtitleColor,
-            marginTop: sizes.lg,
-            marginBottom: sizes.sm,
-            marginLeft: sizes.xxs,
           }}
         >
-          Other Settings
-        </Typography>
+          More Settings
+        </Text>
 
         {/* Main Settings Group */}
         <View
@@ -227,7 +206,7 @@ export default function Settings() {
           ]}
         >
           {mainOptions.map((item, index) =>
-            renderSettingsRow(item, index, index === mainOptions.length - 1)
+            renderSettingsRow(item, index, index === mainOptions.length - 1),
           )}
         </View>
 
@@ -243,7 +222,7 @@ export default function Settings() {
           ]}
         >
           {otherOptions.map((item, index) =>
-            renderSettingsRow(item, index, index === otherOptions.length - 1)
+            renderSettingsRow(item, index, index === otherOptions.length - 1),
           )}
         </View>
 
@@ -260,14 +239,9 @@ export default function Settings() {
             style={styles.logoutButton}
           >
             <LogOut size={18} color="#FFFFFF" strokeWidth={2} />
-            <Typography
-              fontSize={15}
-              variant="SemiBold"
-              txtWhite
-              customStyles={{ marginLeft: 8 }}
-            >
+            <Text className={"text-base font-semibold text-white ml-2"}>
               Log out
-            </Typography>
+            </Text>
           </LinearGradient>
         </TouchableOpacity>
       </ScrollView>
@@ -282,7 +256,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingVertical: 14,
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1,
     marginTop: 16,
   },
@@ -299,7 +273,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   settingsCard: {
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1,
     overflow: "hidden",
   },
@@ -330,6 +304,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 16,
-    borderRadius: 16,
+    borderRadius: 20,
   },
 });
