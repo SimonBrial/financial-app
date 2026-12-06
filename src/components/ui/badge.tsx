@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { View, Text, ViewStyle, TextStyle, StyleProp } from "react-native";
-import Icon from "./icon";
+import Icon from "@/components/ui/app-icon";
 import { BadgeProps } from "../../types/interface";
 import { BasesSize } from "../../types/type";
 

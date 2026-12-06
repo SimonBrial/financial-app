@@ -18,15 +18,15 @@ import { Dropdown } from "react-native-element-dropdown";
 import useTheme from "../../hooks/useTheme";
 import Typography from "../../components/ui/typography";
 import Button from "../../components/ui/button-own";
-import Icon from "../../components/ui/icon";
+import Icon from "@/components/ui/app-icon";
 import InputText from "../../components/ui/input-text";
 import { useTransactionStore } from "../../stores/useTransactionStore";
 import { useCategoriesStore } from "../../stores/useCategoriesStore";
 import { Transaction, CategoryCardProps } from "../../types/interface";
 import { banks } from "../../utils/banks";
 import categoriesData from "../../utils/categories";
-import LocationBottomSheet from "../../components/features/transactions/LocationBottomSheet";
-import ReceiptBottomSheet from "../../components/features/transactions/ReceiptBottomSheet";
+import LocationBottomSheet from "@/components/features/transactions/location-bottom-sheet";
+import ReceiptBottomSheet from "@/components/features/transactions/receipt-bottom-sheet";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { useNotificationStore } from "../../stores/useNotificationStore";
 import CalendarModal from "../../components/ui/calendar-modal";
@@ -128,6 +128,8 @@ export default function FormScreen() {
   const bankDropdownData = banks.map((b) => ({
     label: b.name,
     value: b.shortName.toLowerCase(),
+    code: b.code,
+    color: b.colors?.primary || "#64748B",
   }));
 
   const categoryDropdownData = Array.from(
@@ -511,6 +513,38 @@ export default function FormScreen() {
                 placeholder="Select a bank"
                 value={txBank}
                 onChange={(item) => setTxBank(item.value)}
+                renderItem={(item) => (
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 10,
+                      paddingHorizontal: 14,
+                      paddingVertical: 12,
+                    }}
+                  >
+                    <View
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: 5,
+                        backgroundColor: item.color,
+                      }}
+                    />
+                    <Typography
+                      fontSize={12}
+                      customStyles={{ color: "#888", minWidth: 34 }}
+                    >
+                      {item.code}
+                    </Typography>
+                    <Typography
+                      fontSize={14}
+                      customStyles={{ color: "white", flex: 1 }}
+                    >
+                      {item.label}
+                    </Typography>
+                  </View>
+                )}
                 renderLeftIcon={() => (
                   <Icon
                     name="piggy-bank-outline"

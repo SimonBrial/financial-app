@@ -1,8 +1,8 @@
-import GlobalContainer from "../../components/ui/global-container";
-import CarouselCardBank from "../../components/carousel-card-bank";
-import DolarPriceContainer from "../../components/dolar-price-container";
-import TitleCustom from "../../components/title-custom";
-import GoalsContainer from "../../components/goals-container";
+import GlobalContainer from "@/components/layout/global-container";
+import CarouselCardBank from "@/components/features/home/carousel-card-bank";
+import DolarPriceContainer from "@/components/features/home/dolar-price-container";
+import TitleCustom from "@/components/layout/title-custom";
+import GoalsContainer from "@/components/features/home/goals-container";
 import BarsChartContainer from "../../components/charts/bars-chart-container";
 import { ScrollView, View } from "react-native";
 import { House } from "lucide-react-native";

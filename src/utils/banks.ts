@@ -1,6 +1,7 @@
 import { Bank } from "../types/interface";
+import { VENEZUELAN_BANKS_BY_CODE } from "@/constants/venezuelanBanks";
 
-export const banks: Bank[] = [
+const rawBanks: Omit<Bank, "colors">[] = [
   {
     code: "0001",
     name: "Banco Central de Venezuela",
@@ -218,3 +219,8 @@ export const banks: Bank[] = [
     url: "http://www.bnc.com.ve/",
   },
 ];
+
+export const banks: Bank[] = rawBanks.map((bank) => ({
+  ...bank,
+  colors: VENEZUELAN_BANKS_BY_CODE[bank.code]?.colors,
+}));

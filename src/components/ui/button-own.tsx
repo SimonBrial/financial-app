@@ -9,7 +9,7 @@ import { ButtonProps } from "../../types/interface";
 import { useMemo } from "react";
 import { PrimitiveVariants } from "../../types/type";
 import useTheme from "../../hooks/useTheme";
-import Icon from "./icon";
+import Icon from "@/components/ui/app-icon";
 import Typography from "./typography";
 
 import { LinearGradient } from "expo-linear-gradient";

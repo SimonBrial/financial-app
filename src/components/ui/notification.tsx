@@ -1,6 +1,6 @@
 import { View, StyleSheet } from "react-native";
 import useTheme from "../../hooks/useTheme";
-import Icon from "./icon";
+import Icon from "@/components/ui/app-icon";
 import Typography from "./typography";
 
 type NotificationType = "warning" | "info" | "success" | "danger";

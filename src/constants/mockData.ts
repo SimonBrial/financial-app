@@ -398,16 +398,19 @@ export const mockGoals: Goal[] = [
   },
 ];
 
-export const mockExchangeRates: ExchangeRate[] = [
+{/*export const mockExchangeRates: ExchangeRate[] = [
   {
     exchangeName: "USD to EUR",
     value: 0.92,
     todayDate: "2026-03-31",
+    fechaActualizacion: "2026-03-31",
+    nombre: "EUR",
   },
   {
     exchangeName: "USD to VEF",
     value: 36.25,
     todayDate: "2026-03-31",
+    fechaActualizacion: "2026-03-31",
   },
   {
     exchangeName: "USDT / USD",
@@ -415,7 +418,7 @@ export const mockExchangeRates: ExchangeRate[] = [
     todayDate: "2026-03-31",
   },
 ];
-
+*/}
 export const mockInsights: Budget[] = [
   {
     id: "food1",

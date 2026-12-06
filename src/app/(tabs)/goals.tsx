@@ -1,5 +1,5 @@
-import GlobalContainer from "../../components/ui/global-container";
-import TitleCustom from "../../components/title-custom";
+import GlobalContainer from "@/components/layout/global-container";
+import TitleCustom from "@/components/layout/title-custom";
 import GoalHero from "../../components/features/goals/goal-hero";
 import { View, ScrollView } from "react-native";
 import { useState } from "react";

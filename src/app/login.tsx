@@ -8,11 +8,11 @@ import {
 } from "react-native";
 import { useState } from "react";
 import { useRouter } from "expo-router";
-import BackgroundShapeLayout from "../components/background-shape-layout";
+import BackgroundShapeLayout from "@/components/layout/background-shape-layout";
 import Button from "../components/ui/button-own";
-import Icon from "../components/ui/icon";
+import Icon from "@/components/ui/app-icon";
 import useTheme from "../hooks/useTheme";
-import { LogoHeader } from "@/components/ui/logo-header";
+import { LogoHeader } from "@/components/layout/logo-header";
 
 export default function Login() {
   const { globalStyles, theme, isDark } = useTheme();

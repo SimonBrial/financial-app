@@ -3,7 +3,7 @@ import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import Toast, { BaseToast, ErrorToast } from "react-native-toast-message";
-import { ThemeProvider } from "../context/styles/theme-provider";
+import { ThemeProvider } from "@/context/theme-provider";
 import useTheme from "../hooks/useTheme";
 import { configureReanimatedLogger, ReanimatedLogLevel } from "react-native-reanimated";
 

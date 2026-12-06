@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import useTheme from "../../../hooks/useTheme";
 import { Canvas, RadialGradient, Rect, vec } from "@shopify/react-native-skia";
-import { Icon } from "@/components/unused/shadcn-primitives/icon";
+import { Icon } from "@/components/ui/icon";
 import { Medal } from "lucide-react-native";
 import Badge from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";

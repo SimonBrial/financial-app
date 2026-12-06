@@ -1,5 +1,5 @@
 import { Image, View, StyleSheet } from "react-native";
-//import Icon from "./icon";
+//import Icon from "@/components/ui/app-icon";
 import useTheme from "../../hooks/useTheme";
 import { AvatarProps } from "../../types/interface";
 

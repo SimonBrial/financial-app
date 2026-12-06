@@ -12,9 +12,9 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTransactionStore } from "../../stores/useTransactionStore";
 import useTheme from "../../hooks/useTheme";
 import Typography from "../../components/ui/typography";
-import Icon from "../../components/ui/icon";
+import Icon from "@/components/ui/app-icon";
 import Badge from "../../components/ui/badge";
-import CustomBadge from "../../components/ui/custom-badge";
+import CustomBadge from "@/components/ui/bank-badge";
 import dayjs from "dayjs";
 import { LinearGradient } from "expo-linear-gradient";
 import PayoneerIcon from "../../components/icons/payoneer-icon";
@@ -22,14 +22,14 @@ import PaypalIcon from "../../components/icons/paypal-icon";
 import { darkenHexColor } from "../../utils/darkenHexColor";
 import CustomMap from "../../components/ui/custom-map";
 import { useCallback, useRef, useState, useMemo } from "react";
-import LocationBottomSheet from "../../components/features/transactions/LocationBottomSheet";
+import LocationBottomSheet from "@/components/features/transactions/location-bottom-sheet";
 import * as Location from "expo-location";
 import {
   BottomSheetBackdrop,
   BottomSheetModal,
   BottomSheetView,
 } from "@gorhom/bottom-sheet";
-import ModalItems from "../../components/modal-items";
+import ModalItems from "@/components/layout/modal-items";
 import Button from "../../components/ui/button-own";
 
 const modalItems: {

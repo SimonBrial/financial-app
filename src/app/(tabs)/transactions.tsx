@@ -1,9 +1,9 @@
 import { View, Pressable } from "react-native";
-import GlobalContainer from "../../components/ui/global-container";
+import GlobalContainer from "@/components/layout/global-container";
 import useTheme from "../../hooks/useTheme";
-import TitleCustom from "../../components/title-custom";
-import Icon from "../../components/ui/icon";
-import TabHeaderNavigation from "./transaction_section/tab-header-navigation";
+import TitleCustom from "@/components/layout/title-custom";
+import Icon from "@/components/ui/app-icon";
+import TabHeaderNavigation from "@/components/features/transactions/tab-header-navigation";
 import Typography from "../../components/ui/typography";
 import { useState } from "react";
 import { RefreshCw } from "lucide-react-native";

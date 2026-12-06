@@ -36,7 +36,7 @@ export const balanceCards: BankCardData[] = [
   },
 ];
 
-export const exchangeRates: ExchangeRate[] = [
+{/*export const exchangeRates: ExchangeRate[] = [
   {
     exchangeName: "official",
     value: 238.84,
@@ -52,7 +52,7 @@ export const exchangeRates: ExchangeRate[] = [
     value: 333.67,
     todayDate: dt.toLocaleDateString(),
   },
-];
+];*/}
 
 export const goals: Goal[] = [
   {

@@ -11,7 +11,7 @@ import {
   Rect,
   vec,
 } from "@shopify/react-native-skia";
-import { Icon } from "../../unused/shadcn-primitives/icon";
+import { Icon } from "@/components/ui/icon";
 import CircularProgress from "../../charts/progress-donut";
 import { GoalLgProps } from "../../../types/interface";
 import { Text } from "../../ui/text";

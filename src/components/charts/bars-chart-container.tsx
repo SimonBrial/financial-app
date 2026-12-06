@@ -7,7 +7,7 @@ import Badge from "../ui/badge";
 import SegmentedControl from "./segment-control";
 import { FilterKey } from "../../types/type";
 import { MOCK_DB } from "../../constants/seeds";
-import CollapsibleCardContainer from "../collapsible-card-container";
+import CollapsibleCardContainer from "@/components/layout/collapsible-card-container";
 import { ChartColumnBig } from "lucide-react-native";
 import { Text } from "../ui/text";
 import { formatCompactNumber } from "../../utils/formatNumber";

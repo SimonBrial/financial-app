@@ -1,5 +1,5 @@
 import { View, StyleSheet, TouchableOpacity } from "react-native";
-import Icon from "../../ui/icon";
+import Icon from "@/components/ui/app-icon";
 import Typography from "../../ui/typography";
 import useTheme from "../../../hooks/useTheme";
 import Badge from "../../ui/badge";

@@ -1,5 +1,5 @@
-import Loginn from "./loginn";
+import Login from "./login";
 
 export default function App() {
-  return <Loginn />;
+  return <Login />;
 }

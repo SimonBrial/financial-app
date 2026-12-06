@@ -5,11 +5,11 @@ import PercentIndicator from "../../ui/percent-indicator";
 import Typography from "../../ui/typography";
 import useTheme from "../../../hooks/useTheme";
 import { LinearGradient } from "expo-linear-gradient";
-import CustomBadge from "../../ui/custom-badge";
+import CustomBadge from "@/components/ui/bank-badge";
 import PayoneerIcon from "../../icons/payoneer-icon";
 import { Transaction } from "../../../types/interface";
 import PaypalIcon from "../../icons/paypal-icon";
-import Icon from "../../ui/icon";
+import Icon from "@/components/ui/app-icon";
 import dayjs from "dayjs";
 
 export default function RecordCard({

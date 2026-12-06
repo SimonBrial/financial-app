@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ThemeContext } from "../context/styles/theme-provider";
+import { ThemeContext } from "@/context/theme-provider";
 
 export default function useTheme() {
   const context = useContext(ThemeContext);

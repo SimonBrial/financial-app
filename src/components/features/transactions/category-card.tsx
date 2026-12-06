@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import Typography from "../../../components/ui/typography";
 import useTheme from "../../../hooks/useTheme";
-import Icon from "../../ui/icon";
+import Icon from "@/components/ui/app-icon";
 import { LinearGradient } from "expo-linear-gradient";
 import Badge from "../../ui/badge";
 import { Dropdown } from "react-native-element-dropdown";

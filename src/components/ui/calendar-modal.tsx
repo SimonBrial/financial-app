@@ -7,7 +7,7 @@ import {
 } from "@gorhom/bottom-sheet";
 import dayjs from "dayjs";
 import Typography from "./typography";
-import Icon from "./icon";
+import Icon from "@/components/ui/app-icon";
 import Button from "./button-own";
 import useTheme from "../../hooks/useTheme";
 

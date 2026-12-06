@@ -11,7 +11,7 @@
  */
 import { StyleSheet, TouchableOpacity, View, Pressable } from "react-native";
 import Typography from "../components/ui/typography";
-import Icon from "../components/ui/icon";
+import Icon from "@/components/ui/app-icon";
 import Row from "../components/ui/row";
 import useTheme from "../hooks/useTheme";
 import { useRouter } from "expo-router";

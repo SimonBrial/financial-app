@@ -1,7 +1,7 @@
 import { TouchableOpacity, View, ScrollView, StyleSheet } from "react-native";
-import GlobalContainer from "../../components/ui/global-container";
+import GlobalContainer from "@/components/layout/global-container";
 import useTheme from "../../hooks/useTheme";
-import TitleCustom from "../../components/title-custom";
+import TitleCustom from "@/components/layout/title-custom";
 import Avatar from "../../components/ui/avatar";
 import Badge from "../../components/ui/badge";
 import { useRouter } from "expo-router";

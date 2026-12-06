@@ -15,9 +15,9 @@ import { useState, useRef } from "react";
 import { useRouter } from "expo-router";
 import useTheme from "../hooks/useTheme";
 import Typography from "../components/ui/typography";
-import BackgroundShapeLayout from "../components/background-shape-layout";
-import Logo from "../components/logo";
-import Icon from "../components/ui/icon";
+import BackgroundShapeLayout from "@/components/layout/background-shape-layout";
+import Logo from "@/components/layout/logo";
+import Icon from "@/components/ui/app-icon";
 
 export default function PinScreen() {
   // 2. Lógica del PIN -> Al completar, viaja a /home

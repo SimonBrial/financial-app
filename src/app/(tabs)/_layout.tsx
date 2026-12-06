@@ -12,7 +12,7 @@
  */
 import { Tabs } from "expo-router";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import CustomTabBar from "../../components/custom-tab-bar";
+import CustomTabBar from "@/components/layout/custom-tab-bar";
 
 export default function TabLayout() {
   return (
@@ -47,18 +47,6 @@ export default function TabLayout() {
         }}
       />
 
-      {/* Pantalla de intercambios/conversiones */}
-      <Tabs.Screen
-        name="exchanges"
-        options={{
-          title: "Add",
-          tabBarIcon: ({ color }) => (
-            <MaterialIcons size={28} name="add" color={color} />
-          ),
-          headerShown: false,
-        }}
-      />
-
       {/* Pantalla de transacciones — contiene sub-tabs (Insight, Records, Categories) */}
       <Tabs.Screen
         name="transactions"
@@ -81,30 +69,6 @@ export default function TabLayout() {
           ),
           headerShown: false,
         }}
-      />
-
-      {/*
-       * Ocultar las sub-pantallas de transaction_section del tab bar.
-       * Estas son sub-pantallas usadas como componentes dentro de transactions,
-       * no rutas de tab independientes.
-       * expo-router genera una ruta por cada archivo en la carpeta,
-       * así que cada una debe ocultarse individualmente.
-       */}
-      <Tabs.Screen
-        name="transaction_section/categories"
-        options={{ href: null }}
-      />
-      <Tabs.Screen
-        name="transaction_section/insight"
-        options={{ href: null }}
-      />
-      <Tabs.Screen
-        name="transaction_section/records"
-        options={{ href: null }}
-      />
-      <Tabs.Screen
-        name="transaction_section/tab-header-navigation"
-        options={{ href: null }}
       />
     </Tabs>
   );

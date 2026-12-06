@@ -14,9 +14,9 @@ import {
   ScrollView,
 } from "react-native";
 import { useRouter } from "expo-router";
-import GlobalContainer from "../components/ui/global-container";
+import GlobalContainer from "@/components/layout/global-container";
 import Typography from "../components/ui/typography";
-import Icon from "../components/ui/icon";
+import Icon from "@/components/ui/app-icon";
 import Row from "../components/ui/row";
 import useTheme from "../hooks/useTheme";
 
@@ -71,9 +71,9 @@ export default function Conversion() {
 
   // ── Refs ──
   const cursorRef = useRef(3);
-  const holdTimer = useRef<NodeJS.Timeout | null>(null);
-  const holdInterval = useRef<NodeJS.Timeout | null>(null);
-  const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdInterval = useRef<ReturnType<typeof setInterval> | null>(null);
+  const cursorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const topScrollRef = useRef<ScrollView | null>(null);
   const bottomScrollRef = useRef<ScrollView | null>(null);
 

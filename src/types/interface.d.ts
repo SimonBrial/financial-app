@@ -11,10 +11,11 @@ import {
   GoalStatus,
 } from "../types/type";
 
+import { VenezuelanBankColors } from "@/constants/venezuelanBanks";
 import React from "react";
 
 interface CustomBadgeProps {
-  bankName: import("../types/type").BankNameTypes;
+  bankName: import("../types/type").BankNameTypes | (string & {});
   size?: import("../types/type").BasesSize;
   width?: number;
   height?: number;
@@ -486,6 +487,7 @@ export interface Bank {
   shortName: string; // Nombre corto o acrónimo
   rif: string; // Registro de Información Fiscal (ej: "J503581107")
   url: string; // Dirección del sitio web oficial
+  colors?: VenezuelanBankColors; // Paleta corporativa (primary, secondary, gradient, text)
 }
 
 export type {
