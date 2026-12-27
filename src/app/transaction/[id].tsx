@@ -41,21 +41,21 @@ const modalItems: {
 }[] = [
   {
     title: "Share",
-    name: "share-social",
+    name: "share-2",
     library: "Ionicons",
     description: "Share this transaction",
     color: "white",
   },
   {
     title: "Edit",
-    name: "edit",
+    name: "pencil",
     library: "MaterialIcons",
     description: "Edit this transaction",
     color: "#c24105",
   },
   {
     title: "Delete",
-    name: "delete",
+    name: "trash-2",
     library: "MaterialCommunityIcons",
     description: "Delete this transaction",
     color: "#df1d31ff",
@@ -197,7 +197,7 @@ export default function TransactionDetails() {
         }}
       >
         <Button
-          iconLeft="chevron-back"
+          iconLeft="chevron-left"
           library="Ionicons"
           type="ghost"
           size="lg"
@@ -209,7 +209,7 @@ export default function TransactionDetails() {
           Transaction Details
         </Typography>
         <Button
-          iconLeft="dots-vertical"
+          iconLeft="ellipsis-vertical"
           library="MaterialCommunityIcons"
           type="light"
           size="lg"
@@ -296,8 +296,8 @@ export default function TransactionDetails() {
                 color={transaction.type === "income" ? "#00C851" : "#df1d31"}
                 iconLeft={
                   transaction.type === "income"
-                    ? "arrow-up-circle-outline"
-                    : "arrow-down-circle-outline"
+                    ? "circle-arrow-up"
+                    : "circle-arrow-down"
                 }
                 library="Ionicons"
                 size="md"
@@ -412,7 +412,7 @@ export default function TransactionDetails() {
                   }}
                 >
                   <Icon
-                    name="map-outline"
+                    name="map"
                     library="Ionicons"
                     size={40}
                     color={globalStyles.subtitle}
@@ -446,7 +446,7 @@ export default function TransactionDetails() {
               onPress={() => locationSheetRef.current?.present()}
             >
               <Icon
-                name="add"
+                name="plus"
                 library="Ionicons"
                 size={36}
                 color="white"
@@ -467,7 +467,7 @@ export default function TransactionDetails() {
           >
             <View style={{ flexDirection: "row", alignItems: "center" }}>
               <Icon
-                name="reorder-three"
+                name="menu"
                 library="Ionicons"
                 size={28}
                 color="white"
@@ -478,7 +478,7 @@ export default function TransactionDetails() {
               </Typography>
             </View>
             <Icon
-              name="chevron-forward"
+              name="chevron-right"
               library="Ionicons"
               size={24}
               color="white"
@@ -489,7 +489,7 @@ export default function TransactionDetails() {
           <Pressable style={styles.actionButton}>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
               <Icon
-                name="reader-outline"
+                name="file-text"
                 library="Ionicons"
                 size={28}
                 color={hasReceipt ? "#00C851" : "white"}
@@ -500,7 +500,7 @@ export default function TransactionDetails() {
               </Typography>
             </View>
             <Icon
-              name={hasReceipt ? "checkmark" : "add"}
+              name={hasReceipt ? "check" : "plus"}
               library="Ionicons"
               size={24}
               color="white"
@@ -510,7 +510,7 @@ export default function TransactionDetails() {
 
           <Button
             text="Report Issue"
-            iconLeft="warning-outline"
+            iconLeft="triangle-alert"
             library="Ionicons"
             type="ghost"
             color="#dc3545"
@@ -544,7 +544,7 @@ export default function TransactionDetails() {
               Add Location
             </Typography>
             <ModalItems
-              name="my-location"
+              name="locate-fixed"
               library="MaterialIcons"
               title="Use Current Location"
               description="Get location from GPS"
@@ -578,7 +578,7 @@ export default function TransactionDetails() {
               Edit Location
             </Typography>
             <ModalItems
-              name="edit"
+              name="pencil"
               library="MaterialIcons"
               title="Edit Address"
               description="Update manual address"
@@ -591,7 +591,7 @@ export default function TransactionDetails() {
               }}
             />
             <ModalItems
-              name="delete"
+              name="trash-2"
               library="MaterialIcons"
               title="Remove Address"
               description="Delete saved location"
@@ -717,7 +717,7 @@ export default function TransactionDetails() {
             <Button
               text="Cancel"
               type="ghost"
-              iconLeft="close"
+              iconLeft="x"
               library="MaterialCommunityIcons"
               onPress={() => setIsMapFullscreen(false)}
               containerStyle={{
@@ -731,7 +731,7 @@ export default function TransactionDetails() {
             <Button
               text="Save Location"
               type="filled"
-              iconLeft="save-alt"
+              iconLeft="save"
               library="MaterialIcons"
               color={theme.t100}
               onPress={() => {

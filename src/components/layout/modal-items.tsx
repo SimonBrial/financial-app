@@ -1,6 +1,5 @@
 import { TouchableOpacity } from "react-native";
 import Typography from "@/components/ui/typography";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import Icon from "@/components/ui/app-icon";
 import Stack from "@/components/ui/stack";
 import useTheme from "@/hooks/useTheme";

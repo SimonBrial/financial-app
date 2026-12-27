@@ -116,44 +116,35 @@ export default function Badge({
   const contentColor = isFilled ? "#FFFFFF" : color;
 
   const computedContainerStyle = useMemo<ViewStyle>(() => {
-    const base: ViewStyle = {
+    const variantStyle: ViewStyle = isFilled
+      ? { backgroundColor: color, borderWidth: 0 }
+      : isBordered
+        ? { backgroundColor: "transparent", borderWidth: 1, borderColor: color }
+        : { backgroundColor: hexToRgba(color, 0.16), borderWidth: 0 };
+
+    const layoutStyle: ViewStyle = isIconOnly
+      ? {
+          width: currentSize.height,
+          height: currentSize.height,
+          paddingHorizontal: 0,
+          paddingVertical: 0,
+        }
+      : {
+          minHeight: currentSize.height,
+          paddingHorizontal: currentSize.paddingHorizontal,
+          paddingVertical: currentSize.paddingVertical,
+          columnGap: currentSize.gap,
+          ...(fullWidth ? { width: "100%" } : { alignSelf: "flex-start" }),
+        };
+
+    return {
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
       borderRadius: 9999,
+      ...variantStyle,
+      ...layoutStyle,
     };
-
-    if (isFilled) {
-      base.backgroundColor = color;
-      base.borderWidth = 0;
-    } else if (isBordered) {
-      base.backgroundColor = "transparent";
-      base.borderWidth = 1;
-      base.borderColor = color;
-    } else {
-      // Subtle (última columna / soft / flat / ghost / light)
-      base.backgroundColor = hexToRgba(color, 0.16);
-      base.borderWidth = 0;
-    }
-
-    if (isIconOnly) {
-      base.width = currentSize.height;
-      base.height = currentSize.height;
-      base.paddingHorizontal = 0;
-      base.paddingVertical = 0;
-    } else {
-      base.minHeight = currentSize.height;
-      base.paddingHorizontal = currentSize.paddingHorizontal;
-      base.paddingVertical = currentSize.paddingVertical;
-      base.columnGap = currentSize.gap;
-      if (fullWidth) {
-        base.width = "100%";
-      } else {
-        base.alignSelf = "flex-start";
-      }
-    }
-
-    return base;
   }, [isFilled, isBordered, color, isIconOnly, currentSize, fullWidth]);
 
   if (isIconOnly && singleIconName) {

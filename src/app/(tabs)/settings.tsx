@@ -43,11 +43,9 @@ export default function Settings() {
     }
   };
 
-  function onCheckedChange(checked: boolean) {
+  function onCheckedChange(_checked: boolean) {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    requestAnimationFrame(() => {
-      toggleTheme();
-    });
+    toggleTheme();
   }
 
   // Card styling

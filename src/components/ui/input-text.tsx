@@ -76,7 +76,7 @@ export default function InputText({
           {onInfoPress && (
             <Pressable onPress={onInfoPress} style={styles.infoIcon}>
               <Icon
-                name="information-circle-outline"
+                name="info"
                 library="Ionicons"
                 size={16}
                 color="#fff"

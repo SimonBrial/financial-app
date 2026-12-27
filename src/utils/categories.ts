@@ -5,13 +5,13 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 1,
     Category: ["Mercado", "Supermercado"],
-    Icon: "cart",
+    Icon: "shopping-cart",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 2,
     Category: ["Mercado", "Supermercado"],
-    Icon: "basket",
+    Icon: "shopping-basket",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -29,19 +29,19 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 5,
     Category: ["Restaurantes", "Comida Rápida"],
-    Icon: "fast-food",
+    Icon: "utensils",
     Library: "Ionicons",
   },
   {
     id: 6,
     Category: ["Restaurantes", "Comida Rápida"],
-    Icon: "restaurant",
+    Icon: "utensils-crossed",
     Library: "Ionicons",
   },
   {
     id: 7,
     Category: ["Restaurantes", "Comida Rápida"],
-    Icon: "silverware-fork-knife",
+    Icon: "utensils",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -59,19 +59,19 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 10,
     Category: ["Cafetería", "Postres"],
-    Icon: "cafe",
+    Icon: "coffee",
     Library: "Ionicons",
   },
   {
     id: 11,
     Category: ["Cafetería", "Postres"],
-    Icon: "ice-cream",
+    Icon: "ice-cream-cone",
     Library: "Ionicons",
   },
   {
     id: 12,
     Category: ["Cafetería", "Postres"],
-    Icon: "cupcake",
+    Icon: "cake",
     Library: "MaterialCommunityIcons",
   },
 
@@ -91,19 +91,19 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 15,
     Category: ["Alquiler", "Hipoteca"],
-    Icon: "bank",
+    Icon: "landmark",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 16,
     Category: ["Electricidad"],
-    Icon: "flash",
+    Icon: "zap",
     Library: "Ionicons",
   },
   {
     id: 17,
     Category: ["Electricidad"],
-    Icon: "lightning",
+    Icon: "zap",
     Library: "Ionicons",
   },
   {
@@ -121,37 +121,37 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 20,
     Category: ["Agua"],
-    Icon: "water",
+    Icon: "droplet",
     Library: "Ionicons",
   },
   {
     id: 21,
     Category: ["Agua"],
-    Icon: "water-pump",
+    Icon: "droplets",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 22,
     Category: ["Agua"],
-    Icon: "opacity",
+    Icon: "droplet",
     Library: "MaterialIcons",
   },
   {
     id: 23,
     Category: ["Gas", "Calefacción"],
-    Icon: "gas-station",
+    Icon: "fuel",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 24,
     Category: ["Gas", "Calefacción"],
-    Icon: "fire",
+    Icon: "flame",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 25,
     Category: ["Gas", "Calefacción"],
-    Icon: "heating",
+    Icon: "flame",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -163,7 +163,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 27,
     Category: ["Mantenimiento", "Reparaciones"],
-    Icon: "tools",
+    Icon: "wrench",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -175,7 +175,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 29,
     Category: ["Mantenimiento", "Reparaciones"],
-    Icon: "construction",
+    Icon: "hard-hat",
     Library: "MaterialIcons",
   },
 
@@ -183,7 +183,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 30,
     Category: ["Combustible", "Gasolina"],
-    Icon: "gas-station",
+    Icon: "fuel",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -195,25 +195,25 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 32,
     Category: ["Mantenimiento del Auto", "Escáner"],
-    Icon: "car-cog",
+    Icon: "wrench",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 33,
     Category: ["Mantenimiento del Auto", "Escáner"],
-    Icon: "car-wash",
+    Icon: "car",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 34,
     Category: ["Mantenimiento del Auto", "Escáner"],
-    Icon: "engine-outline",
+    Icon: "cog",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 35,
     Category: ["Mantenimiento del Auto", "Escáner"],
-    Icon: "car-repair",
+    Icon: "wrench",
     Library: "MaterialIcons",
   },
   {
@@ -225,31 +225,31 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 37,
     Category: ["Transporte Público"],
-    Icon: "subway",
+    Icon: "train-front",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 38,
     Category: ["Transporte Público"],
-    Icon: "train",
+    Icon: "train-front",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 39,
     Category: ["Transporte Público"],
-    Icon: "transit-connection",
+    Icon: "route",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 40,
     Category: ["Seguro", "Peajes"],
-    Icon: "shield-car",
+    Icon: "shield-check",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 41,
     Category: ["Seguro", "Peajes"],
-    Icon: "card-account-details",
+    Icon: "id-card",
     Library: "MaterialCommunityIcons",
   },
 
@@ -257,7 +257,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 42,
     Category: ["Ingresos", "Salario"],
-    Icon: "cash-multiple",
+    Icon: "banknote",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -275,7 +275,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 45,
     Category: ["Ingresos", "Salario"],
-    Icon: "payments",
+    Icon: "banknote",
     Library: "MaterialIcons",
   },
   {
@@ -287,7 +287,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 47,
     Category: ["Ahorros", "Inversiones"],
-    Icon: "bank",
+    Icon: "landmark",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -299,7 +299,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 49,
     Category: ["Ahorros", "Inversiones"],
-    Icon: "safe",
+    Icon: "vault",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -311,7 +311,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 51,
     Category: ["Deudas", "Tarjetas de Crédito"],
-    Icon: "credit-card-outline",
+    Icon: "credit-card",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -329,13 +329,13 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 54,
     Category: ["Criptomonedas"],
-    Icon: "currency-usd",
+    Icon: "dollar-sign",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 55,
     Category: ["Criptomonedas"],
-    Icon: "currency-btc",
+    Icon: "bitcoin",
     Library: "MaterialCommunityIcons",
   },
 
@@ -343,7 +343,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 56,
     Category: ["Consultas Médicas", "Farmacia"],
-    Icon: "medical-bag",
+    Icon: "briefcase-medical",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -355,7 +355,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 58,
     Category: ["Consultas Médicas", "Farmacia"],
-    Icon: "doctor",
+    Icon: "stethoscope",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -373,37 +373,37 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 61,
     Category: ["Gimnasio", "Deporte"],
-    Icon: "weight-lifter",
+    Icon: "dumbbell",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 62,
     Category: ["Gimnasio", "Deporte"],
-    Icon: "fitness",
+    Icon: "dumbbell",
     Library: "Ionicons",
   },
   {
     id: 63,
     Category: ["Gimnasio", "Deporte"],
-    Icon: "run",
+    Icon: "footprints",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 64,
     Category: ["Cuidado Personal"],
-    Icon: "spa",
+    Icon: "flower-2",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 65,
     Category: ["Cuidado Personal"],
-    Icon: "content-cut",
+    Icon: "scissors",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 66,
     Category: ["Cuidado Personal"],
-    Icon: "face-man-shaving",
+    Icon: "sparkles",
     Library: "MaterialCommunityIcons",
   },
 
@@ -411,7 +411,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 67,
     Category: ["Universidad", "Cursos", "Notas"],
-    Icon: "school",
+    Icon: "graduation-cap",
     Library: "Ionicons",
   },
   {
@@ -429,7 +429,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 70,
     Category: ["Universidad", "Cursos", "Notas"],
-    Icon: "certificate",
+    Icon: "award",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -441,7 +441,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 72,
     Category: ["Productividad", "Notas Personales"],
-    Icon: "clipboard-text",
+    Icon: "clipboard-list",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -461,43 +461,43 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 75,
     Category: ["Suscripciones"],
-    Icon: "play-circle",
+    Icon: "circle-play",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 76,
     Category: ["Suscripciones"],
-    Icon: "gamepad-variant",
+    Icon: "gamepad-2",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 77,
     Category: ["Suscripciones"],
-    Icon: "television",
+    Icon: "tv",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 78,
     Category: ["Suscripciones"],
-    Icon: "steam",
+    Icon: "gamepad-2",
     Library: "FontAwesome6",
   },
   {
     id: 79,
     Category: ["Viajes", "Vuelos", "Turismo"],
-    Icon: "airplane",
+    Icon: "plane",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 80,
     Category: ["Viajes", "Vuelos", "Turismo"],
-    Icon: "passport",
+    Icon: "book-open",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 81,
     Category: ["Viajes", "Vuelos", "Turismo"],
-    Icon: "map-marker",
+    Icon: "map-pin",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -509,25 +509,25 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 83,
     Category: ["Naturaleza", "Senderismo"],
-    Icon: "terrain",
+    Icon: "mountain",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 84,
     Category: ["Naturaleza", "Senderismo"],
-    Icon: "hiking",
+    Icon: "mountain",
     Library: "FontAwesome6",
   },
   {
     id: 85,
     Category: ["Naturaleza", "Senderismo"],
-    Icon: "image-filter-hdr",
+    Icon: "mountain-snow",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 86,
     Category: ["Naturaleza", "Senderismo"],
-    Icon: "tree",
+    Icon: "tree-pine",
     Library: "MaterialCommunityIcons",
   },
 
@@ -535,7 +535,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 87,
     Category: ["Hijos", "Guardería", "Escuela"],
-    Icon: "baby-carriage",
+    Icon: "baby",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -547,7 +547,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 89,
     Category: ["Hijos", "Guardería", "Escuela"],
-    Icon: "human-child",
+    Icon: "user",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -565,13 +565,13 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 92,
     Category: ["Mascotas"],
-    Icon: "paw",
+    Icon: "paw-print",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 93,
     Category: ["Mascotas"],
-    Icon: "pet-can",
+    Icon: "bone",
     Library: "MaterialCommunityIcons",
   },
 
@@ -585,19 +585,19 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 95,
     Category: ["Internet", "Telefonía"],
-    Icon: "cellphone",
+    Icon: "smartphone",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 96,
     Category: ["Internet", "Telefonía"],
-    Icon: "router-wireless",
+    Icon: "router",
     Library: "MaterialCommunityIcons",
   },
   {
     id: 97,
     Category: ["Herramientas de Software", "Desarrollo"],
-    Icon: "code-braces",
+    Icon: "code",
     Library: "MaterialCommunityIcons",
   },
   {
@@ -609,7 +609,7 @@ export const categoriesData: CategoryIconData[] = [
   {
     id: 99,
     Category: ["Herramientas de Software", "Desarrollo"],
-    Icon: "api",
+    Icon: "webhook",
     Library: "MaterialCommunityIcons",
   },
   {

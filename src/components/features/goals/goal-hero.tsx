@@ -1,10 +1,8 @@
 import { View } from "react-native";
 import useTheme from "../../../hooks/useTheme";
-import { Canvas, RadialGradient, Rect, vec } from "@shopify/react-native-skia";
-import { Icon } from "@/components/ui/icon";
-import { Medal } from "lucide-react-native";
 import Badge from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
+import GoalMedalGlow from "./goal-medal-glow";
 
 export default function GoalHero() {
   const { inProgress, complete, theme, isDark } = useTheme();
@@ -23,43 +21,12 @@ export default function GoalHero() {
       <View
         className={`w-full flex-row items-center justify-evenly gap-5 relative pb-1`}
       >
-        <View className="h-[120px] w-[120px] bg-theme/20 items-center justify-center rounded-full border border-[">
-          <Canvas
-            style={{
-              flex: 1,
-              width: 150,
-              height: 150,
-              position: "absolute",
-              opacity: 0.2,
-              borderRadius: 1000,
-            }}
-            id="sdlajksdasdhasdhjhj"
-          >
-            <Rect x={0} y={0} width={150} height={150}>
-              <RadialGradient
-                c={vec(75, 75)}
-                r={75}
-                colors={[
-                  "transparent",
-                  "transparent",
-                  "transparent",
-                  "transparent",
-                  "transparent",
-                  "transparent",
-                  theme.t100,
-                  theme.t80,
-                  theme.t60,
-                  theme.t40,
-                  theme.t20,
-                  "transparent",
-                ]}
-              />
-            </Rect>
-          </Canvas>
-          <View className="bg-theme p-4 rounded-full">
-            <Icon as={Medal} size={50} className="text-white" />
-          </View>
-        </View>
+        <GoalMedalGlow
+          color={theme.t100}
+          size={136}
+          iconSize={50}
+          innerPadding={16}
+        />
         <View className="w-1/2 flex-col gap-3 items-center justify-center">
           <Text
             className={`text-xl font-bold w-full text-center ${isDark ? "text-white" : "text-slate-900"}`}

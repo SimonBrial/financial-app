@@ -120,7 +120,7 @@ export default function LocationBottomSheet({
                 <ActivityIndicator size="small" color="white" />
               ) : (
                 <Icon
-                  name="my-location"
+                  name="locate-fixed"
                   library="MaterialIcons"
                   size={24}
                   color="white"
@@ -215,7 +215,7 @@ export default function LocationBottomSheet({
             <Button
               text="Cancel"
               type="ghost"
-              iconLeft="close"
+              iconLeft="x"
               library="MaterialCommunityIcons"
               onPress={() => setIsMapFullscreen(false)}
               containerStyle={{
@@ -229,7 +229,7 @@ export default function LocationBottomSheet({
             <Button
               text="Save Location"
               type="filled"
-              iconLeft="save-alt"
+              iconLeft="save"
               library="MaterialIcons"
               color={theme.t100}
               onPress={() => {

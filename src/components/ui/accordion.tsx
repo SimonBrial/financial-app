@@ -1,17 +1,14 @@
-import { Icon } from "@/components/ui/icon";
 import { TextClassContext } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import * as AccordionPrimitive from "@rn-primitives/accordion";
-import { ChevronDown } from "lucide-react-native";
 import { Platform, Pressable, View } from "react-native";
 import Animated, {
-  LayoutAnimationConfig,
-  LinearTransition,
+  Easing,
+  interpolate,
   useAnimatedStyle,
   useDerivedValue,
-  ReduceMotion,
+  useSharedValue,
   withTiming,
-  FadeOutUp,
 } from "react-native-reanimated";
 import { cssInterop } from "nativewind";
 
@@ -27,16 +24,12 @@ function Accordion({
   ...props
 }: Omit<React.ComponentProps<typeof AccordionPrimitive.Root>, "asChild">) {
   return (
-    <LayoutAnimationConfig skipEntering>
-      <AccordionPrimitive.Root
-        {...(props as AccordionPrimitive.RootProps)}
-        asChild={Platform.OS !== "web"}
-      >
-        <Animated.View layout={LinearTransition.duration(200)}>
-          {children}
-        </Animated.View>
-      </AccordionPrimitive.Root>
-    </LayoutAnimationConfig>
+    <AccordionPrimitive.Root
+      {...(props as AccordionPrimitive.RootProps)}
+      asChild={Platform.OS !== "web"}
+    >
+      <View>{children}</View>
+    </AccordionPrimitive.Root>
   );
 }
 
@@ -59,12 +52,7 @@ function AccordionItem({
       asChild={Platform.OS !== "web"}
       {...props}
     >
-      <Animated.View
-        className="native:overflow-hidden"
-        layout={Platform.select({ native: LinearTransition.duration(200) })}
-      >
-        {children}
-      </Animated.View>
+      <View className="native:overflow-hidden">{children}</View>
     </AccordionPrimitive.Item>
   );
 }
@@ -79,22 +67,6 @@ function AccordionTrigger({
   children?: React.ReactNode;
   className?: string;
 }) {
-  // const { isExpanded } = AccordionPrimitive.useItemContext();
-
-  /* const progress = useDerivedValue(
-    () =>
-      isExpanded
-        ? withTiming(1, { duration: 250 })
-        : withTiming(0, { duration: 200 }),
-    [isExpanded],
-  ); */
-  /* const chevronStyle = useAnimatedStyle(
-    () => ({
-      transform: [{ rotate: `${progress.value * 180}deg` }],
-    }),
-    [progress],
-  ); */
-
   return (
     <TextClassContext.Provider
       value={cn(
@@ -114,24 +86,14 @@ function AccordionTrigger({
             )}
           >
             <>{children}</>
-            {/* <Animated.View style={chevronStyle}>
-              <Icon
-                as={ChevronDown}
-                size={16}
-                className={cn(
-                  "text-muted-foreground shrink-0",
-                  Platform.select({
-                    web: "pointer-events-none translate-y-0.5 transition-transform duration-200",
-                  }),
-                )}
-              />
-            </Animated.View> */}
           </Trigger>
         </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
     </TextClassContext.Provider>
   );
 }
+
+const ACCORDION_EASING = Easing.bezier(0.25, 0.1, 0.25, 1);
 
 function AccordionContent({
   className,
@@ -141,24 +103,57 @@ function AccordionContent({
   className?: string;
 }) {
   const { isExpanded } = AccordionPrimitive.useItemContext();
-  return (
-    <TextClassContext.Provider value="text-sm">
-      <AccordionPrimitive.Content
-        className={cn(
-          "overflow-hidden px-5",
-          Platform.select({
-            web: isExpanded ? "animate-accordion-down" : "animate-accordion-up",
-          }),
-        )}
-        {...props}
-      >
-        <Animated.View
-          exiting={Platform.select({
-            native: FadeOutUp.duration(200).reduceMotion(ReduceMotion.System),
-          })}
-          className={cn("pb-5", className)}
+  const contentHeight = useSharedValue(0);
+
+  const progress = useDerivedValue(
+    () =>
+      withTiming(isExpanded ? 1 : 0, {
+        duration: 280,
+        easing: ACCORDION_EASING,
+      }),
+    [isExpanded],
+  );
+
+  const animatedContainerStyle = useAnimatedStyle(() => ({
+    height: contentHeight.value * progress.value,
+    opacity: interpolate(progress.value, [0, 0.3, 1], [0, 0.5, 1]),
+  }));
+
+  if (Platform.OS === "web") {
+    return (
+      <TextClassContext.Provider value="text-base">
+        <AccordionPrimitive.Content
+          className={cn(
+            "overflow-hidden px-5",
+            isExpanded ? "animate-accordion-down" : "animate-accordion-up",
+          )}
+          {...props}
         >
-          {children}
+          <View className={cn("pb-5", className)}>{children}</View>
+        </AccordionPrimitive.Content>
+      </TextClassContext.Provider>
+    );
+  }
+
+  return (
+    <TextClassContext.Provider value="text-base">
+      <AccordionPrimitive.Content forceMount asChild {...props}>
+        <Animated.View
+          pointerEvents={isExpanded ? "auto" : "none"}
+          style={[{ overflow: "hidden" }, animatedContainerStyle]}
+        >
+          <View
+            style={{ position: "absolute", top: 0, left: 0, right: 0 }}
+            className={cn("px-5 pb-5", className)}
+            onLayout={(event) => {
+              const nextHeight = event.nativeEvent.layout.height;
+              if (nextHeight > 0 && nextHeight !== contentHeight.value) {
+                contentHeight.value = nextHeight;
+              }
+            }}
+          >
+            {children}
+          </View>
         </Animated.View>
       </AccordionPrimitive.Content>
     </TextClassContext.Provider>

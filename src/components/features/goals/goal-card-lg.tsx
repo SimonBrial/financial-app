@@ -2,20 +2,13 @@ import { View } from "react-native";
 import useTheme from "../../../hooks/useTheme";
 import Typography from "../../ui/typography";
 import Badge from "../../ui/badge";
-//import Button from "../../ui/button-own";
 import { Button } from "../../ui/button";
-import {
-  RadialGradient,
-  Canvas,
-  Blur,
-  Rect,
-  vec,
-} from "@shopify/react-native-skia";
 import { Icon } from "@/components/ui/icon";
 import CircularProgress from "../../charts/progress-donut";
 import { GoalLgProps } from "../../../types/interface";
 import { Text } from "../../ui/text";
-import { FileSearchCorner, Medal, Plus, Info } from "lucide-react-native";
+import { FileSearchCorner, Plus, Info } from "lucide-react-native";
+import GoalMedalGlow from "./goal-medal-glow";
 
 export default function GoalCardLg({ title, status }: GoalLgProps) {
   const { sizes, globalStyles, complete, inProgress, isDark } =
@@ -55,37 +48,12 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
               <Text className="text-completed">Details</Text>
             </Button>
           </View>
-          <View className="w-[100px] h-[100px] bg-completed/20 items-center justify-center rounded-full border border-[#17C964]">
-            <Canvas
-              style={{
-                flex: 1,
-                width: 100,
-                height: 100,
-                position: "absolute",
-                opacity: 0.2,
-                borderRadius: 1000,
-                zIndex: 10,
-              }}
-              id="sdlajksdasdhahj"
-            >
-              <Rect x={0} y={0} width={100} height={100}>
-                <RadialGradient
-                  c={vec(50, 50)}
-                  r={50}
-                  colors={[
-                    complete.c100,
-                    complete.c80,
-                    complete.c60,
-                    complete.c40,
-                    complete.c20,
-                  ]}
-                />
-              </Rect>
-            </Canvas>
-            <View className="p-3 bg-completed rounded-full">
-              <Icon as={Medal} color="white" size={50} />
-            </View>
-          </View>
+          <GoalMedalGlow
+            color={complete.c100}
+            size={124}
+            iconSize={48}
+            innerPadding={14}
+          />
         </View>
       </View>
     );
@@ -116,60 +84,16 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
               {title}
             </Typography>
           </View>
-          <View
-            style={{
-              //backgroundColor: "red",
-              width: 120,
-              height: 120,
-              borderRadius: 1000,
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
+          <View className="justify-center items-center">
             <CircularProgress
-              size={120}
+              size={112}
               strokeWidth={10}
               text={`20%`}
               progressPercent={20}
-              color={"rgba(109, 13, 211, 1)"}
+              color={"#6D0DD3"}
               bgColor={"rgba(109, 13, 211, 0.2)"}
+              showGlow
             />
-            <Canvas
-              style={{
-                flex: 1,
-                width: 150,
-                height: 150,
-                position: "absolute",
-                opacity: 0.1,
-                borderRadius: 1000,
-              }}
-              id="sdlajksdasdhasdhjhj"
-            >
-              <Rect x={0} y={0} width={150} height={150}>
-                <RadialGradient
-                  c={vec(75, 75)}
-                  r={75}
-                  colors={[
-                    "transparent",
-                    "transparent",
-                    "transparent",
-                    "transparent",
-                    "transparent",
-                  "rgba(109, 13, 211, 0.6)",
-                    "rgba(109, 13, 211, 0.8)",
-                    "rgba(109, 13, 211, 1)",
-                    "transparent",
-                  ]}
-                />
-              </Rect>
-              <Blur blur={20} />
-            </Canvas>
-            {/* <CircularProgress
-            size={120} // Tamaño dinámico opcional
-            strokeWidth={10}
-            text={`20%`}
-            progressPercent={20}
-          /> */}
           </View>
         </View>
         <View className="flex-row gap-2.5 pt-6">
@@ -216,63 +140,16 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
             {title}
           </Text>
         </View>
-        <View
-          style={{
-            //backgroundColor: "red",
-            width: 120,
-            height: 120,
-            borderRadius: 1000,
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
+        <View className="justify-center items-center">
           <CircularProgress
-            size={120}
+            size={112}
             strokeWidth={10}
             text={`20%`}
             progressPercent={20}
             color={inProgress.p100}
             bgColor={inProgress.p20}
+            showGlow
           />
-          <Canvas
-            style={{
-              flex: 1,
-              width: 150,
-              height: 150,
-              position: "absolute",
-              opacity: 0.1,
-              borderRadius: 1000,
-            }}
-            id="sdlajksdasdhasdhjhj"
-          >
-            <Rect x={0} y={0} width={150} height={150}>
-              <RadialGradient
-                c={vec(75, 75)}
-                r={75}
-                colors={[
-                  "transparent",
-                  "transparent",
-                  "transparent",
-                  "transparent",
-                  "transparent",
-                  inProgress.p40,
-                  inProgress.p60,
-                  inProgress.p80,
-                  inProgress.p60,
-                  inProgress.p40,
-                  inProgress.p20,
-                  "transparent",
-                ]}
-              />
-            </Rect>
-            <Blur blur={20} />
-          </Canvas>
-          {/* <CircularProgress
-            size={120} // Tamaño dinámico opcional
-            strokeWidth={10}
-            text={`20%`}
-            progressPercent={20}
-          /> */}
         </View>
       </View>
       <View className="flex-row gap-2.5 pt-6">

@@ -75,22 +75,21 @@ interface NavigationState {
 }
 
 /**
- * TabBarNavigation — Objeto de navegación que permite emitir eventos
- * y navegar programáticamente entre tabs.
+ * TabBarEmitter — Emisor de eventos que expo-router (SDK 58+) pasa al tabBar personalizado.
  */
-interface TabBarNavigation {
+interface TabBarEmitter {
   emit: (event: { type: string; target?: string; canPreventDefault?: boolean }) => { defaultPrevented: boolean };
-  navigate: (name: string, params?: any) => void;
 }
 
 /**
- * BottomTabBarProps — Props que expo-router pasa al componente tabBar personalizado.
- * Reemplaza la importación directa de @react-navigation/bottom-tabs.
+ * BottomTabBarProps — Props que expo-router (SDK 58+) pasa al componente tabBar personalizado.
+ * Reemplaza la prop `navigation` de versiones anteriores por `emitter` y `navigateToTab`.
  */
 interface BottomTabBarProps {
   state: NavigationState;                   // Estado actual de navegación
-  navigation: TabBarNavigation;             // Objeto para navegar y emitir eventos
   descriptors: Record<string, any>;         // Descriptores de cada pantalla (opciones, render, etc.)
+  emitter: TabBarEmitter;                   // Emisor de eventos (tabPress, tabLongPress)
+  navigateToTab: (routeKey: string) => void; // Función para cambiar de tab por route.key
 }
 
 /** Props para cada ícono individual de tab en la cápsula */
@@ -113,7 +112,8 @@ interface BackdropProps {
 interface TabCapsuleProps {
   capsuleRoutes: NavigationRoute[];
   state: NavigationState;
-  navigation: TabBarNavigation;
+  emitter: TabBarEmitter;
+  navigateToTab: (routeKey: string) => void;
   isDark: boolean;
   closeMenu: () => void;
 }
@@ -241,7 +241,8 @@ function Backdrop({ menuVisible, closeMenu }: BackdropProps) {
 function TabCapsule({
   capsuleRoutes,
   state,
-  navigation,
+  emitter,
+  navigateToTab,
   isDark,
   closeMenu,
 }: TabCapsuleProps) {
@@ -283,19 +284,19 @@ function TabCapsule({
         const onPress = () => {
           closeMenu();
 
-          const event = navigation.emit({
+          const event = emitter.emit({
             type: "tabPress",
             target: route.key,
             canPreventDefault: true,
           });
 
           if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
+            navigateToTab(route.key);
           }
         };
 
         const onLongPress = () => {
-          navigation.emit({
+          emitter.emit({
             type: "tabLongPress",
             target: route.key,
           });
@@ -589,7 +590,8 @@ function PopupMenu({
 
 export default function CustomTabBar({
   descriptors,
-  navigation,
+  emitter,
+  navigateToTab,
   state,
 }: BottomTabBarProps) {
   const { isDark } = useTheme();
@@ -679,10 +681,10 @@ export default function CustomTabBar({
         router.push("/transaction/form");
         break;
       case "Category":
-        navigation.navigate("transactions", { screen: "Categories" });
+        router.navigate({ pathname: "/transactions", params: { screen: "Categories" } });
         break;
       case "Insight":
-        navigation.navigate("transactions", { screen: "Insight" });
+        router.navigate({ pathname: "/transactions", params: { screen: "Insight" } });
         break;
       case "Voice":
       case "Photo":
@@ -724,7 +726,8 @@ export default function CustomTabBar({
         <TabCapsule
           capsuleRoutes={capsuleRoutes}
           state={state}
-          navigation={navigation}
+          emitter={emitter}
+          navigateToTab={navigateToTab}
           isDark={isDark}
           closeMenu={closeMenu}
         />

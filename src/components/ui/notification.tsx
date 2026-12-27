@@ -20,7 +20,7 @@ export default function Notification({
         ]}
       >
         <Icon
-          name="warning"
+          name="triangle-alert"
           library="AntDesign"
           variant="light"
           color={inProgress.p100}
@@ -44,7 +44,7 @@ export default function Notification({
         ]}
       >
         <Icon
-          name="warning"
+          name="triangle-alert"
           library="AntDesign"
           variant="light"
           color={danger.d100}

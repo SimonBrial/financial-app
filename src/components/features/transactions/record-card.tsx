@@ -115,7 +115,7 @@ export default function RecordCard({
                 color={globalStyles.subtitle}
               />
               <Icon
-                name={locationSave ? "location-on" : "location-off"}
+                name={locationSave ? "map-pin" : "map-pin-off"}
                 library="MaterialIcons"
                 variant="light"
                 color={theme.t100}

@@ -1,26 +1,13 @@
-import {
-  MaterialCommunityIcons,
-  MaterialIcons,
-  FontAwesome5,
-  FontAwesome6,
-  FontAwesome,
-  AntDesign,
-  Ionicons,
-  Feather,
-} from "@expo/vector-icons";
-
-export const IconLibraries = {
-  MaterialCommunityIcons,
-  MaterialIcons,
-  FontAwesome5,
-  FontAwesome6,
-  FontAwesome,
-  AntDesign,
-  Ionicons,
-  Feather,
-};
-
-type IconLibrary = keyof typeof IconLibraries;
+type IconLibrary =
+  | "Lucide"
+  | "MaterialCommunityIcons"
+  | "MaterialIcons"
+  | "FontAwesome5"
+  | "FontAwesome6"
+  | "FontAwesome"
+  | "AntDesign"
+  | "Ionicons"
+  | "Feather";
 
 type PrimitiveVariants =
   | "filled"

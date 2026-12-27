@@ -57,7 +57,7 @@ export const mockBudgets: Budget[] = [
     amount: 290,
     limit: 300,
     color: "#13dd67",
-    icon: "food",
+    icon: "utensils",
     library: "MaterialCommunityIcons",
   },
   {
@@ -66,7 +66,7 @@ export const mockBudgets: Budget[] = [
     amount: 380,
     limit: 400,
     color: "#13ace9",
-    icon: "cart",
+    icon: "shopping-cart",
     library: "MaterialCommunityIcons",
   },
   {
@@ -84,7 +84,7 @@ export const mockBudgets: Budget[] = [
     amount: 50,
     limit: 200,
     color: "#f472b6",
-    icon: "gamepad-variant",
+    icon: "gamepad-2",
     library: "MaterialCommunityIcons",
   },
   {
@@ -102,7 +102,7 @@ export const mockBudgets: Budget[] = [
     amount: 20,
     limit: 100, // Sobrante
     color: "#ef4444",
-    icon: "medical-bag",
+    icon: "briefcase-medical",
     library: "MaterialCommunityIcons",
   },
   {
@@ -111,7 +111,7 @@ export const mockBudgets: Budget[] = [
     amount: 45,
     limit: 50,
     color: "#9333ea",
-    icon: "youtube",
+    icon: "play",
     library: "MaterialCommunityIcons",
   },
   {
@@ -120,7 +120,7 @@ export const mockBudgets: Budget[] = [
     amount: 0,
     limit: 150, // No gastado
     color: "#3b82f6",
-    icon: "school",
+    icon: "graduation-cap",
     library: "MaterialCommunityIcons",
   },
 ];
@@ -146,7 +146,7 @@ export const mockTransactions: Transaction[] = [
     amount: 125.5,
     type: "expense",
     category: "Groceries",
-    icon: "cart",
+    icon: "shopping-cart",
     library: "MaterialCommunityIcons",
     bank: "bdv",
     color: "#2196F3", // Azul
@@ -159,7 +159,7 @@ export const mockTransactions: Transaction[] = [
     amount: 15.99,
     type: "expense",
     category: "Subscriptions",
-    icon: "youtube",
+    icon: "play",
     library: "MaterialCommunityIcons",
     bank: "banesco",
     color: "#E50914", // Rojo Netflix
@@ -174,7 +174,7 @@ export const mockTransactions: Transaction[] = [
     amount: 40.0,
     type: "expense",
     category: "Car",
-    icon: "gas-station",
+    icon: "fuel",
     library: "MaterialCommunityIcons",
     bank: "provincial",
     color: "#FF9800", // Naranja
@@ -187,7 +187,7 @@ export const mockTransactions: Transaction[] = [
     amount: 850.0,
     type: "income",
     category: "Income",
-    icon: "cash",
+    icon: "banknote",
     library: "MaterialCommunityIcons",
     bank: "paypal",
     color: "#8BC34A", // Verde claro
@@ -260,7 +260,7 @@ export const mockTransactions: Transaction[] = [
     amount: 18.25,
     type: "expense",
     category: "Health",
-    icon: "medical-bag",
+    icon: "briefcase-medical",
     library: "MaterialCommunityIcons",
     bank: "provincial",
     color: "#F44336", // Rojo
@@ -286,7 +286,7 @@ export const mockTransactions: Transaction[] = [
     amount: 65.9,
     type: "expense",
     category: "Groceries",
-    icon: "cart-outline",
+    icon: "shopping-cart",
     library: "MaterialCommunityIcons",
     bank: "payoneer",
     color: "#FF9900", // Naranja Amazon
@@ -299,7 +299,7 @@ export const mockTransactions: Transaction[] = [
     amount: 45.0,
     type: "expense",
     category: "Food",
-    icon: "silverware-fork-knife",
+    icon: "utensils",
     library: "MaterialCommunityIcons",
     bank: "mercantil",
     color: "#E91E63", // Rosa
@@ -314,7 +314,7 @@ export const mockTransactions: Transaction[] = [
     amount: 19.99,
     type: "expense",
     category: "Education",
-    icon: "school",
+    icon: "graduation-cap",
     library: "MaterialCommunityIcons",
     bank: "banesco",
     color: "#A435F0", // Morado Udemy
@@ -327,7 +327,7 @@ export const mockTransactions: Transaction[] = [
     amount: 30.0,
     type: "income",
     category: "Income",
-    icon: "swap-horizontal",
+    icon: "arrow-left-right",
     library: "MaterialCommunityIcons",
     bank: "bdv",
     color: "#009688", // Verde azulado
@@ -350,7 +350,7 @@ export const mockGoals: Goal[] = [
   },
   {
     id: 2,
-    icon: "airplane",
+    icon: "plane",
     title: "Trip to Japan",
     description: "Vacation saving",
     color: "#f472b6",
@@ -426,7 +426,7 @@ export const mockInsights: Budget[] = [
     amount: 270,
     limit: 300,
     color: "#13dd67",
-    icon: "fast-food-outline",
+    icon: "utensils",
     library: "Ionicons",
   },
   {
@@ -435,7 +435,7 @@ export const mockInsights: Budget[] = [
     amount: 150,
     limit: 400,
     color: "#13ace9",
-    icon: "cart",
+    icon: "shopping-cart",
     library: "Ionicons",
   },
   {
@@ -453,7 +453,7 @@ export const mockInsights: Budget[] = [
     amount: 50,
     limit: 200,
     color: "#f472b6",
-    icon: "game-controller",
+    icon: "gamepad-2",
     library: "Ionicons",
   },
   {
@@ -471,7 +471,7 @@ export const mockInsights: Budget[] = [
     amount: 20,
     limit: 100,
     color: "#ef4444",
-    icon: "medkit",
+    icon: "briefcase-medical",
     library: "Ionicons",
   },
 ];
@@ -480,7 +480,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 1,
     title: "Comida",
-    icon: "fast-food-outline",
+    icon: "utensils",
     library: "Ionicons",
     share: true,
     color: "#FF5733", // Naranja
@@ -489,7 +489,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 2,
     title: "Transporte",
-    icon: "bus-outline",
+    icon: "bus",
     library: "Ionicons",
     share: false,
     color: "#3380FF", // Azul
@@ -498,7 +498,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 3,
     title: "Vivienda",
-    icon: "home-outline",
+    icon: "home",
     library: "Ionicons",
     share: true,
     color: "#28B463", // Verde
@@ -507,7 +507,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 4,
     title: "Entretenimiento",
-    icon: "game-controller-outline",
+    icon: "gamepad-2",
     library: "Ionicons",
     share: false,
     color: "#9B59B6", // Morado
@@ -516,7 +516,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 5,
     title: "Salud",
-    icon: "medkit-outline",
+    icon: "briefcase-medical",
     library: "Ionicons",
     share: true,
     color: "#E74C3C", // Rojo
@@ -525,7 +525,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 6,
     title: "Educación",
-    icon: "school-outline",
+    icon: "graduation-cap",
     library: "Ionicons",
     share: true,
     color: "#F1C40F", // Amarillo
@@ -534,7 +534,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 7,
     title: "Ropa",
-    icon: "shirt-outline",
+    icon: "shirt",
     library: "Ionicons",
     share: false,
     color: "#E67E22", // Naranja oscuro
@@ -543,7 +543,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 8,
     title: "Mascotas",
-    icon: "paw-outline",
+    icon: "paw-print",
     library: "Ionicons",
     share: true,
     color: "#7F8C8D", // Gris
@@ -552,7 +552,7 @@ export const mockCategories: CategoryCardProps[] = [
   {
     id: 9,
     title: "Ahorros",
-    icon: "wallet-outline",
+    icon: "wallet",
     library: "Ionicons",
     share: false,
     color: "#1ABC9C", // Turquesa

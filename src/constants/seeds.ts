@@ -69,7 +69,7 @@ export const goals: Goal[] = [
   },
   {
     id: 2,
-    icon: "airplane-ticket",
+    icon: "ticket",
     title: "Vacation Trip",
     description: "Plan and save for a vacation trip next summer.",
     color: "#2196F3",
@@ -93,7 +93,7 @@ export const goals: Goal[] = [
   },
   {
     id: 4,
-    icon: "directions-car",
+    icon: "car",
     title: "New Car",
     description: "Save for a down payment on a new car.",
     color: "#9C27B0",
@@ -138,7 +138,7 @@ export const constExpense: Expense[] = [
   },
   {
     id: 3,
-    icon: "fast-food",
+    icon: "utensils",
     title: "Food",
     description: "Save money to buy a new laptop for work.",
     color: "#4CAF50",
@@ -147,7 +147,7 @@ export const constExpense: Expense[] = [
   },
   {
     id: 4,
-    icon: "directions-car",
+    icon: "car",
     title: "New Car",
     description: "Save money to buy a new laptop for work.",
     color: "#4CAF50",

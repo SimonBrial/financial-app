@@ -31,7 +31,7 @@ export default function TransactionDescription() {
           height: 50,
         },
       },
-    },
+    } as any,
   });
 
   // Inyectamos CSS para forzar el color del texto a blanco dentro del WebView
@@ -82,7 +82,7 @@ export default function TransactionDescription() {
           }}
         >
           <Button
-            iconLeft="chevron-back"
+            iconLeft="chevron-left"
             library="Ionicons"
             type="ghost"
             size="lg"
@@ -94,7 +94,7 @@ export default function TransactionDescription() {
             Add Description
           </Typography>
           <Button
-            iconLeft="save-outline"
+            iconLeft="save"
             library="Ionicons"
             type="ghost"
             size="lg"
@@ -112,8 +112,8 @@ export default function TransactionDescription() {
 
       {/* Barra de herramientas que se posiciona sobre el teclado */}
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={0} // Platform.OS === "ios" ? 0 :
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        keyboardVerticalOffset={0}
         style={styles.toolbarContainer}
       >
         <Toolbar editor={editor} />

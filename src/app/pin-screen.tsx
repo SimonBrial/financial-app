@@ -4,14 +4,14 @@ import {
   TextInput,
   View,
   Text,
-  NativeSyntheticEvent,
-  TextInputKeyPressEventData,
+  TextInputKeyPressEvent,
   KeyboardAvoidingView,
+  ScrollView,
   Platform,
   StatusBar,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useState, useRef } from "react";
+import { FingerprintPattern } from "lucide-react-native";
+import { useState, useRef, type ComponentRef } from "react";
 import { useRouter } from "expo-router";
 import useTheme from "../hooks/useTheme";
 import Typography from "../components/ui/typography";
@@ -27,10 +27,10 @@ export default function PinScreen() {
 
   const [pin, setPin] = useState<string[]>(["", "", "", ""]);
   const pinRefs = [
-    useRef<TextInput>(null),
-    useRef<TextInput>(null),
-    useRef<TextInput>(null),
-    useRef<TextInput>(null),
+    useRef<ComponentRef<typeof TextInput>>(null),
+    useRef<ComponentRef<typeof TextInput>>(null),
+    useRef<ComponentRef<typeof TextInput>>(null),
+    useRef<ComponentRef<typeof TextInput>>(null),
   ];
 
   const handlePinChange = (text: string, index: number) => {
@@ -52,7 +52,7 @@ export default function PinScreen() {
   };
 
   const handleKeyPress = (
-    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    e: TextInputKeyPressEvent,
     index: number,
   ) => {
     if (e.nativeEvent.key === "Backspace" && pin[index] === "" && index > 0) {
@@ -67,7 +67,7 @@ export default function PinScreen() {
         style={{ position: "absolute", top: -40, right: -20, padding: 10 }}
       >
         <Icon
-          name={isDark ? "sunny" : "moon"}
+          name={isDark ? "sun" : "moon"}
           library="Ionicons"
           size={24}
           color={isDark ? "#000000" : "#000"}
@@ -90,65 +90,70 @@ export default function PinScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: globalStyles.background }}>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
+      <BackgroundShapeLayout />
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "padding"}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={styles.container}
         keyboardVerticalOffset={0}
       >
-        <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
+          <View style={styles.content}>
+            <LogoHeader />
 
-        <View style={styles.content}>
-          <LogoHeader />
-          <BackgroundShapeLayout />
+            <View style={styles.formContainer}>
+              <View style={styles.pinContainer}>
+                {pin.map((digit, index) => (
+                  <View
+                    key={index}
+                    style={[
+                      styles.pinBox,
+                      {
+                        backgroundColor: globalStyles.backgroundSecondary,
+                        borderColor: globalStyles.border,
+                      },
+                    ]}
+                  >
+                    <TextInput
+                      ref={pinRefs[index]}
+                      style={[styles.pinInputText, { color: globalStyles.text }]}
+                      maxLength={1}
+                      keyboardType="numeric"
+                      value={digit}
+                      onChangeText={(text) => handlePinChange(text, index)}
+                      onKeyPress={(e) => handleKeyPress(e, index)}
+                    />
+                  </View>
+                ))}
+              </View>
 
-          <View style={styles.formContainer}>
-            <View style={styles.pinContainer}>
-              {pin.map((digit, index) => (
-                <View
-                  key={index}
-                  style={[
-                    styles.pinBox,
-                    {
-                      backgroundColor: globalStyles.backgroundSecondary,
-                      borderColor: globalStyles.border,
-                    },
-                  ]}
-                >
-                  <TextInput
-                    ref={pinRefs[index]}
-                    style={[styles.pinInputText, { color: globalStyles.text }]}
-                    maxLength={1}
-                    keyboardType="numeric"
-                    value={digit}
-                    onChangeText={(text) => handlePinChange(text, index)}
-                    onKeyPress={(e) => handleKeyPress(e, index)}
+              <Typography
+                customStyles={[
+                  styles.fingerprintText,
+                  {
+                    color: isDark ? "#00bcd4" : theme.t100,
+                  },
+                ]}
+              >
+                Use the finger if you want
+              </Typography>
+
+              <TouchableOpacity>
+                <View style={styles.fingerprintIconContainer}>
+                  <FingerprintPattern
+                    size={32}
+                    color={isDark ? "#00bcd4" : theme.t100}
                   />
                 </View>
-              ))}
+              </TouchableOpacity>
             </View>
-
-            <Typography
-              customStyles={[
-                styles.fingerprintText,
-                {
-                  color: isDark ? "#00bcd4" : theme.t100,
-                },
-              ]}
-            >
-              Use the finger if you want
-            </Typography>
-
-            <TouchableOpacity>
-              <View style={styles.fingerprintIconContainer}>
-                <Ionicons
-                  name="finger-print-outline"
-                  size={32}
-                  color={isDark ? "#00bcd4" : theme.t100}
-                />
-              </View>
-            </TouchableOpacity>
           </View>
-        </View>
+        </ScrollView>
       </KeyboardAvoidingView>
     </View>
   );
@@ -157,10 +162,13 @@ export default function PinScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    zIndex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: "center",
   },
   content: {
-    flex: 1,
     paddingHorizontal: 40,
     justifyContent: "center",
     zIndex: 10,

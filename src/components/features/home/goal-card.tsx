@@ -1,7 +1,6 @@
 import useTheme from "@/hooks/useTheme";
 import CircularProgress from "@/components/charts/progress-donut";
 import { View } from "react-native";
-import { Canvas, Rect, RadialGradient, vec } from "@shopify/react-native-skia";
 import { GoalCardProps } from "@/types/interface";
 import { Text } from "@/components/ui/text";
 import Badge from "@/components/ui/badge";
@@ -33,43 +32,13 @@ export default function GoalCard({
         ${size === "sm" ? "self-start" : "self-stretch"}
       `}
     >
-      <View
-        className={`rounded-full justify-center items-center ${
-          size === "sm" ? "w-[60px] h-[60px]" : "w-[80px] h-[80px]"
-        }`}
-      >
-        <Canvas
-          style={{
-            flex: 1,
-            position: "absolute",
-            width: 70,
-            height: 70,
-            opacity: 0.2,
-            borderRadius: 1000,
-          }}
-          id="sdlajksdasdhasdhjhj"
-        >
-          <Rect x={0} y={0} width={70} height={70}>
-            <RadialGradient
-              c={vec(35, 35)}
-              r={35}
-              colors={[
-                "transparent",
-                theme.t20,
-                theme.t40,
-                theme.t60,
-                theme.t80,
-                theme.t100,
-                "transparent",
-              ]}
-            />
-          </Rect>
-        </Canvas>
+      <View className="justify-center items-center">
         <CircularProgress
-          size={size === "sm" ? 50 : 70} // Tamaño dinámico opcional
-          strokeWidth={10}
+          size={size === "sm" ? 50 : 66}
+          strokeWidth={8}
           text={`${progress.toFixed(0)}%`}
           progressPercent={progress}
+          showGlow
         />
       </View>
       <View className="flex-col flex-1 gap-1">

@@ -103,7 +103,7 @@ export default function CalendarModal({
             style={styles.arrowButton}
           >
             <Icon
-              name="chevron-back"
+              name="chevron-left"
               library="Ionicons"
               size={24}
               color="#fff"
@@ -118,7 +118,7 @@ export default function CalendarModal({
             style={styles.arrowButton}
           >
             <Icon
-              name="chevron-forward"
+              name="chevron-right"
               library="Ionicons"
               size={24}
               color="#fff"

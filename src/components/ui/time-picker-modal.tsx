@@ -58,7 +58,7 @@ function JSWheelPicker({
   textColor = "#8E8E93",
   selectTextColor = "#FFFFFF",
 }: JSWheelPickerProps) {
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const selectedIndex = pickerData.indexOf(selectedValue);
 
   // Pad the array with empty elements at the top and bottom to center the items

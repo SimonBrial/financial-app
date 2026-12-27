@@ -1,5 +1,4 @@
 import { TextStyle, ViewStyle, StyleProp } from "react-native";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SharedValue } from "react-native-reanimated";
 import { LucideIcon } from "lucide-react-native";
 import {
@@ -87,6 +86,7 @@ interface CircularProgressProps {
   textSize?: number;
   color?: string;
   bgColor?: string;
+  showGlow?: boolean;
 }
 
 interface DonutChartData {
@@ -189,7 +189,7 @@ interface ExchangeRate {
 
 interface Goal {
   id: number;
-  icon: MaterialCommunityIcons;
+  icon: string;
   title: string;
   description: string;
   color?: string;
@@ -202,13 +202,13 @@ interface Goal {
 
 interface TabItem {
   name: string;
-  icon: MaterialCommunityIcons;
+  icon: string;
   label: string;
 }
 
 interface Expense {
   id: number;
-  icon: MaterialCommunityIcons;
+  icon: string;
   title: string;
   description: string;
   color: string;

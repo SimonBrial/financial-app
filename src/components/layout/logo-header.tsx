@@ -14,7 +14,7 @@ export const LogoHeader = () => {
         style={{ position: "absolute", top: -40, right: -20, padding: 10 }}
       >
         <Icon
-          name={isDark ? "sunny" : "moon"}
+          name={isDark ? "sun" : "moon"}
           library="Ionicons"
           size={24}
           color={isDark ? "#000000" : "#000"}

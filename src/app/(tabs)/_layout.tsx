@@ -11,16 +11,23 @@
  * se puede usar `Drawer` de `expo-router/drawer`.
  */
 import { Tabs } from "expo-router";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { Home, Trophy, RefreshCw, User } from "lucide-react-native";
 import CustomTabBar from "@/components/layout/custom-tab-bar";
+import useTheme from "@/hooks/useTheme";
 
 export default function TabLayout() {
+  const { globalStyles } = useTheme();
+
   return (
     /**
      * Tabs: Componente de expo-router que genera navegación por pestañas.
      * tabBar: Renderiza nuestro CustomTabBar personalizado en lugar del default.
      */
     <Tabs
+      screenOptions={{
+        freezeOnBlur: true,
+        sceneStyle: { backgroundColor: globalStyles.background },
+      }}
       tabBar={(props: any) => <CustomTabBar {...props} />}
     >
       {/* Pantalla principal — Dashboard del usuario */}
@@ -29,7 +36,7 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons size={28} name="home" color={color} />
+            <Home size={28} color={typeof color === "string" ? color : undefined} />
           ),
           headerShown: false,
         }}
@@ -41,7 +48,7 @@ export default function TabLayout() {
         options={{
           title: "Goals",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons size={28} name="workspace-premium" color={color} />
+            <Trophy size={28} color={typeof color === "string" ? color : undefined} />
           ),
           headerShown: false,
         }}
@@ -53,7 +60,7 @@ export default function TabLayout() {
         options={{
           title: "Transactions",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons size={28} name="autorenew" color={color} />
+            <RefreshCw size={28} color={typeof color === "string" ? color : undefined} />
           ),
           headerShown: false,
         }}
@@ -65,7 +72,7 @@ export default function TabLayout() {
         options={{
           title: "Profile",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons size={28} name="person" color={color} />
+            <User size={28} color={typeof color === "string" ? color : undefined} />
           ),
           headerShown: false,
         }}

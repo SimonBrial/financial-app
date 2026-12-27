@@ -1,4 +1,10 @@
-import React, { createContext, useMemo, useState } from "react";
+import React, {
+  createContext,
+  startTransition,
+  useCallback,
+  useMemo,
+  useState,
+} from "react";
 import { ThemeContextProps } from "@/types/interface";
 
 const sizes: Record<string, number> = {
@@ -46,7 +52,7 @@ const darkPalette = {
     t20: "#006DFF33",
   },
   globalStyles: {
-    background: "#000000ff",
+    background: "#09090b",
     backgroundSecondary: "#1B1A1F",
     text: "#FFFFFF",
     textSecondary: "#d4d4d4ff",
@@ -74,7 +80,7 @@ const lightPalette = {
     t20: "#0056D233",
   },
   globalStyles: {
-    background: "#FFFFFF",
+    background: "#E5E8EF",
     backgroundSecondary: "#F8F9FA",
     text: "#1A1A1E",
     textSecondary: "#4B5563",
@@ -104,7 +110,11 @@ export const ThemeContext = createContext<ThemeContextProps>({
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [isDark, setIsDark] = useState(true);
 
-  const toggleTheme = () => setIsDark((prev) => !prev);
+  const toggleTheme = useCallback(() => {
+    startTransition(() => {
+      setIsDark((prev) => !prev);
+    });
+  }, []);
 
   const themeContextValue = useMemo(
     () => ({
@@ -113,7 +123,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
       isDark,
       toggleTheme,
     }),
-    [isDark],
+    [isDark, toggleTheme],
   );
 
   return (

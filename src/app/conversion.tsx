@@ -74,8 +74,8 @@ export default function Conversion() {
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const cursorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const topScrollRef = useRef<ScrollView | null>(null);
-  const bottomScrollRef = useRef<ScrollView | null>(null);
+  const topScrollRef = useRef<React.ComponentRef<typeof ScrollView> | null>(null);
+  const bottomScrollRef = useRef<React.ComponentRef<typeof ScrollView> | null>(null);
 
   // Keep ref in sync
   useEffect(() => {
@@ -511,7 +511,7 @@ export default function Conversion() {
     card: "top" | "bottom",
     displayText: string,
     fontSize: number,
-    scrollRef: React.RefObject<ScrollView | null>,
+    scrollRef: React.RefObject<React.ComponentRef<typeof ScrollView> | null>,
   ) => {
     const isActive = activeCard === card;
     const chars = displayText.split("");
@@ -600,7 +600,7 @@ export default function Conversion() {
             style={styles.backButton}
           >
             <Icon
-              name="chevron-back"
+              name="chevron-left"
               library="Ionicons"
               variant="light"
               size={24}
@@ -794,7 +794,7 @@ export default function Conversion() {
                   >
                     {isBackspace ? (
                       <Icon
-                        name="backspace-outline"
+                        name="delete"
                         library="Ionicons"
                         variant="light"
                         size={22}

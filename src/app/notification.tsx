@@ -66,7 +66,7 @@ export default function Notification() {
         {/* Botón para cerrar el modal */}
         <Pressable onPress={closeModal}>
           <Icon
-            name={"close"}
+            name={"x"}
             library="MaterialIcons"
             size={sizes.xl}
             color={"white"}
@@ -95,7 +95,7 @@ export default function Notification() {
             borderRadius: "100%",
             backgroundColor: `${theme.t20}`,
           }}
-          name={"emoji-events"}
+          name={"trophy"}
           library="MaterialIcons"
           size={sizes.lg}
           color={theme.t100}

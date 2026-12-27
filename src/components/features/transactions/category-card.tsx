@@ -12,7 +12,7 @@ const actionData = [
   {
     label: "Edit",
     value: "edit",
-    icon: "edit",
+    icon: "pencil",
     iconLibrary: "Feather",
     color: "#ff6004",
   },

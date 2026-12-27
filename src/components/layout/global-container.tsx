@@ -1,4 +1,5 @@
 import { StatusBar, View, StyleSheet, LayoutChangeEvent } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import {
   useSafeAreaInsets,
   SafeAreaView,
@@ -34,20 +35,20 @@ export default function GlobalContainer({
 
   const bgColor = isDark ? "#09090b" : "#E5E8EF";
 
-  // Degradado de desvanecimiento: sólido arriba -> semitransparente -> transparente abajo
-  const fadeColors = isDark
+  // Degradado de desvanecimiento con curva suave: sólido arriba -> transparente abajo
+  const fadeColors: [string, string, ...string[]] = isDark
     ? [
-        "#09090b",
-        "#09090b",
-        "rgba(9, 9, 11, 0.85)",
-        "rgba(9, 9, 11, 0.4)",
+        "rgba(9, 9, 11, 1)",
+        "rgba(9, 9, 11, 0.88)",
+        "rgba(9, 9, 11, 0.55)",
+        "rgba(9, 9, 11, 0.2)",
         "rgba(9, 9, 11, 0)",
       ]
     : [
-        "#E5E8EF",
-        "#E5E8EF",
-        "rgba(229, 232, 239, 0.85)",
-        "rgba(229, 232, 239, 0.4)",
+        "rgba(229, 232, 239, 1)",
+        "rgba(229, 232, 239, 0.88)",
+        "rgba(229, 232, 239, 0.55)",
+        "rgba(229, 232, 239, 0.2)",
         "rgba(229, 232, 239, 0)",
       ];
 
@@ -70,15 +71,14 @@ export default function GlobalContainer({
         className={`flex-1 items-stretch justify-start px-5 `}
         style={{
           paddingBottom: insets.bottom + 48,
-          paddingTop: insets.top - 10,
         }}
       >
         {header ? (
           <>
-            {/* Espaciador para que el contenido comience justo debajo del header */}
+            {/* Espaciador exacto del alto del header para que el scroll pase bajo el degradado sin cortes bruscos */}
             <View
               style={{
-                height: headerHeight + 15,
+                height: headerHeight,
                 backgroundColor: "transparent",
               }}
             />
@@ -86,56 +86,27 @@ export default function GlobalContainer({
             {/* Contenido scrolleable */}
             {children}
 
-            {/* Header flotante con fondo degradado para desvanecer el scroll */}
+            {/* Header flotante con fondo sólido y degradado suave debajo */}
             <View
-              // className="bg-red-500"
+              onLayout={onHeaderLayout}
               style={[
                 styles.headerOverlay,
-                { top: 15, paddingTop: Math.max(insets.top - 25, 0) },
+                { backgroundColor: bgColor },
               ]}
               pointerEvents="box-none"
             >
-              {/* Fondo del header con color sólido */}
-              {/* <BlurView
-                blurMethod="dimezisBlurView"
-                intensity={100}
-                tint={
-                  isDark
-                    ? "systemThickMaterialDark"
-                    : "systemThickMaterialLight"
-                }
-                style={{
-                  width: "100%",
-                  height: "50%",
-                  position: "absolute",
-                  zIndex: 999,
-                }}
-              /> */}
-              <View
-                style={[
-                  StyleSheet.absoluteFill,
-                  {
-                    backgroundColor: bgColor,
-                    bottom: 0,
-                  },
-                ]}
-              />
-
               {/* El contenido real del header */}
-              <View
-                onLayout={onHeaderLayout}
-                pointerEvents="auto"
-                //className="bg-red-500"
-              >
+              <View pointerEvents="auto">
                 {header}
               </View>
+
               {/* Gradiente de desvanecimiento suave (efecto niebla) debajo del header */}
-              {/* <LinearGradient
-                colors={fadeColors as [string, string, ...string[]]}
-                locations={[0, 0.25, 0.5, 0.75, 1]}
+              <LinearGradient
+                colors={fadeColors}
+                locations={[0, 0.25, 0.55, 0.8, 1]}
                 style={styles.fadeGradient}
                 pointerEvents="none"
-              /> */}
+              />
             </View>
           </>
         ) : (
@@ -145,8 +116,6 @@ export default function GlobalContainer({
       </View>
       <StatusBar
         barStyle={isDark ? "light-content" : "dark-content"}
-        backgroundColor={bgColor}
-        translucent={false}
       />
     </SafeAreaView>
   );
@@ -155,15 +124,17 @@ export default function GlobalContainer({
 const styles = StyleSheet.create({
   headerOverlay: {
     position: "absolute",
+    top: 0,
     left: 0,
     right: 0,
     zIndex: 10,
     paddingHorizontal: 20,
+    paddingTop: 8,
   },
   fadeGradient: {
-    height: 32, // Altura del área de desvanecimiento suave
+    height: 28,
     position: "absolute",
-    bottom: -32,
+    bottom: -28,
     left: 0,
     right: 0,
   },

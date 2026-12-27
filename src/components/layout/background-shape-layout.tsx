@@ -33,7 +33,15 @@ export default function BackgroundShapeLayout() {
 
   return (
     <Canvas
-      style={{ position: "absolute", width, height: height + 50, zIndex: -1 }}
+      pointerEvents="none"
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width,
+        height: height + 50,
+        zIndex: 0,
+      }}
     >
       {/* 1. Base Background Color */}
       <Fill color={COLORS.base} />

@@ -86,7 +86,7 @@ export default function FormScreen() {
   // CATEGORY FORM STATE
   // -----------------------------------------
   const [catTitle, setCatTitle] = useState("");
-  const [catIcon, setCatIcon] = useState("apps-outline");
+  const [catIcon, setCatIcon] = useState("layout-grid");
   const [catColor, setCatColor] = useState("#FF5733");
 
   // Load existing data if edit mode
@@ -262,15 +262,15 @@ export default function FormScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: "black" }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={{ flex: 1, backgroundColor: globalStyles.background }}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       {/* Header */}
       <View
         style={[styles.header, { paddingTop: Platform.OS === "ios" ? 60 : 40 }]}
       >
         <Button
-          iconLeft="chevron-back"
+          iconLeft="chevron-left"
           library="Ionicons"
           type="ghost"
           size="lg"
@@ -327,6 +327,7 @@ export default function FormScreen() {
 
       <ScrollView
         contentContainerStyle={{ padding: sizes.md, paddingBottom: 100 }}
+        keyboardShouldPersistTaps="handled"
       >
         {formType === "transaction" ? (
           /* TRANSACTION FORM */
@@ -428,7 +429,7 @@ export default function FormScreen() {
               placeholder="Transaction Name"
               value={txTitle}
               onChangeText={setTxTitle}
-              iconName="category"
+              iconName="layout-grid"
               iconLibrary="MaterialIcons"
               size="md"
             />
@@ -439,7 +440,7 @@ export default function FormScreen() {
                 label="Date"
                 placeholder="DD/MM/YYYY"
                 value={txDate}
-                iconName="calendar-outline"
+                iconName="calendar"
                 iconLibrary="Ionicons"
                 size="md"
                 onPress={() => calendarSheetRef.current?.present()}
@@ -448,7 +449,7 @@ export default function FormScreen() {
               {showDateTooltip && (
                 <View style={styles.tooltipBubble}>
                   <Icon
-                    name="information-circle-outline"
+                    name="info"
                     library="Ionicons"
                     size={16}
                     color="#fff"
@@ -467,7 +468,7 @@ export default function FormScreen() {
                 label="Time"
                 placeholder="hh:mm A"
                 value={txTime}
-                iconName="time-outline"
+                iconName="clock"
                 iconLibrary="Ionicons"
                 size="md"
                 onPress={() => timeSheetRef.current?.present()}
@@ -476,7 +477,7 @@ export default function FormScreen() {
               {showTimeTooltip && (
                 <View style={styles.tooltipBubble}>
                   <Icon
-                    name="information-circle-outline"
+                    name="info"
                     library="Ionicons"
                     size={16}
                     color="#fff"
@@ -547,7 +548,7 @@ export default function FormScreen() {
                 )}
                 renderLeftIcon={() => (
                   <Icon
-                    name="piggy-bank-outline"
+                    name="piggy-bank"
                     library="MaterialCommunityIcons"
                     size={20}
                     color="white"
@@ -584,7 +585,7 @@ export default function FormScreen() {
                 onChange={(item) => setTxCategory(item.value)}
                 renderLeftIcon={() => (
                   <Icon
-                    name="category"
+                    name="layout-grid"
                     library="MaterialIcons"
                     size={20}
                     color="white"
@@ -612,7 +613,7 @@ export default function FormScreen() {
                 onPress={() => locationSheetRef.current?.present()}
               >
                 <Icon
-                  name={locationCoords ? "checkmark-circle" : "add"}
+                  name={locationCoords ? "circle-check" : "plus"}
                   library="Ionicons"
                   size={28}
                   color="white"
@@ -643,7 +644,7 @@ export default function FormScreen() {
             >
               <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Icon
-                  name="receipt-outline"
+                  name="receipt"
                   library="Ionicons"
                   size={24}
                   color="white"
@@ -653,7 +654,7 @@ export default function FormScreen() {
                 </Typography>
               </View>
               <Icon
-                name={attachedReceipt ? "checkmark" : "add"}
+                name={attachedReceipt ? "check" : "plus"}
                 library="Ionicons"
                 size={20}
                 color="white"
@@ -679,7 +680,7 @@ export default function FormScreen() {
                   marginBottom: 8,
                 }}
               >
-                Icon Name (Ionicons)
+                Icon Name (Lucide)
               </Typography>
               <TextInput
                 style={[
@@ -690,7 +691,7 @@ export default function FormScreen() {
                     borderColor: "rgba(255,255,255,0.1)",
                   },
                 ]}
-                placeholder="Ex. apps-outline"
+                placeholder="Ex. layout-grid"
                 placeholderTextColor="#666"
                 value={catIcon}
                 onChangeText={setCatIcon}

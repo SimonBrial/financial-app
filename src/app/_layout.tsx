@@ -1,11 +1,16 @@
 import "../../global.css";
+import { useEffect } from "react";
 import { Stack } from "expo-router";
+import * as SystemUI from "expo-system-ui";
+import { enableFreeze } from "react-native-screens";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import Toast, { BaseToast, ErrorToast } from "react-native-toast-message";
 import { ThemeProvider } from "@/context/theme-provider";
 import useTheme from "../hooks/useTheme";
 import { configureReanimatedLogger, ReanimatedLogLevel } from "react-native-reanimated";
+
+enableFreeze(true);
 
 configureReanimatedLogger({
   level: ReanimatedLogLevel.warn,
@@ -114,8 +119,14 @@ const toastConfig = {
 function RootApp() {
   const { globalStyles } = useTheme();
 
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(globalStyles.background).catch(() => {});
+  }, [globalStyles.background]);
+
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView
+      style={{ flex: 1, backgroundColor: globalStyles.background }}
+    >
       <BottomSheetModalProvider>
         {/* Stack principal — controla la navegación entre pantallas */}
         <Stack
