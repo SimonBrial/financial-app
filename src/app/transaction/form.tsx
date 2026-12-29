@@ -1,16 +1,14 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
   KeyboardAvoidingView,
-  TouchableOpacity,
   StyleSheet,
   ScrollView,
   TextInput,
-  Pressable,
   Platform,
   View,
+  Text,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 dayjs.extend(customParseFormat);
@@ -19,7 +17,8 @@ import useTheme from "../../hooks/useTheme";
 import Typography from "../../components/ui/typography";
 import Button from "../../components/ui/button-own";
 import Icon from "@/components/ui/app-icon";
-import InputText from "../../components/ui/input-text";
+import InputText, { getStandardInputTheme } from "../../components/ui/input-text";
+import SegmentedControl from "@/components/charts/segment-control";
 import { useTransactionStore } from "../../stores/useTransactionStore";
 import { useCategoriesStore } from "../../stores/useCategoriesStore";
 import { Transaction, CategoryCardProps } from "../../types/interface";
@@ -34,17 +33,17 @@ import TimePickerModal from "../../components/ui/time-picker-modal";
 
 export default function FormScreen() {
   const router = useRouter();
-  const { sizes, globalStyles, theme } = useTheme();
+  const { sizes, globalStyles, theme, isDark } = useTheme();
+  const inputTheme = getStandardInputTheme(isDark, theme.t100);
   const params = useLocalSearchParams<{ type?: string; id?: string }>();
   const { showNotification } = useNotificationStore();
 
   const isEditMode = !!params.id;
-  const initialType = params.type === "category" ? "category" : "transaction";
-
-  // State for form type
-  const [formType, setFormType] = useState<"transaction" | "category">(
-    initialType,
-  );
+  const formType: "transaction" | "category" =
+    params.type === "category" ? "category" : "transaction";
+  const [focusedDropdown, setFocusedDropdown] = useState<
+    "bank" | "category" | null
+  >(null);
 
   // Zustand Stores
   const { transactions, addTransaction, editTransaction } =
@@ -274,56 +273,20 @@ export default function FormScreen() {
           library="Ionicons"
           type="ghost"
           size="lg"
-          color="white"
+          color={inputTheme.textPrimary}
           onPress={() => router.back()}
           padding={10}
         />
-        <Typography fontSize={sizes.lg} txtWhite bold>
+        <Typography
+          fontSize={sizes.lg}
+          bold
+          customStyles={{ color: inputTheme.textPrimary }}
+        >
           {isEditMode ? "Edit" : "New"}{" "}
           {formType === "transaction" ? "Transaction" : "Category"}
         </Typography>
         <View style={{ width: 44 }} />
       </View>
-
-      {/* Tabs - Only show if not editing */}
-      {!isEditMode && (
-        <View style={styles.tabContainer}>
-          <TouchableOpacity
-            style={[
-              styles.tab,
-              formType === "transaction" && {
-                borderBottomColor: theme.t100,
-                borderBottomWidth: 2,
-              },
-            ]}
-            onPress={() => setFormType("transaction")}
-          >
-            <Typography
-              txtWhite
-              customStyles={{ opacity: formType === "transaction" ? 1 : 0.5 }}
-            >
-              Transaction
-            </Typography>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[
-              styles.tab,
-              formType === "category" && {
-                borderBottomColor: theme.t100,
-                borderBottomWidth: 2,
-              },
-            ]}
-            onPress={() => setFormType("category")}
-          >
-            <Typography
-              txtWhite
-              customStyles={{ opacity: formType === "category" ? 1 : 0.5 }}
-            >
-              Category
-            </Typography>
-          </TouchableOpacity>
-        </View>
-      )}
 
       <ScrollView
         contentContainerStyle={{ padding: sizes.md, paddingBottom: 100 }}
@@ -334,7 +297,9 @@ export default function FormScreen() {
           <View style={{ gap: sizes.md }}>
             {/* Amount */}
             <View style={{ alignItems: "center", marginVertical: sizes.lg }}>
-              <Typography customStyles={{ color: "rgba(255, 255, 255, 0.5)" }}>
+              <Typography
+                customStyles={{ color: inputTheme.placeholderColor }}
+              >
                 Amount
               </Typography>
               <View
@@ -345,82 +310,33 @@ export default function FormScreen() {
                 }}
               >
                 <TextInput
-                  style={[styles.amountInput, { color: "white" }]}
+                  style={[
+                    styles.amountInput,
+                    { color: inputTheme.textPrimary },
+                  ]}
                   keyboardType="numeric"
                   placeholder="100.00"
-                  placeholderTextColor="rgba(255, 255, 255, 0.2)"
+                  placeholderTextColor={inputTheme.placeholderColor}
+                  accessibilityLabel="Amount"
                   value={txAmount}
                   onChangeText={setTxAmount}
                 />
               </View>
             </View>
 
-            {/* Type Toggle */}
-            <View style={styles.typeToggleContainer}>
-              <TouchableOpacity
-                style={{ flex: 1 }}
-                onPress={() => setTxType("income")}
-              >
-                {txType === "income" ? (
-                  <LinearGradient
-                    colors={[
-                      globalStyles.bgContainerStart,
-                      globalStyles.bgContainerEnd,
-                    ]} // DINÁMICO
-                    style={[styles.typeButton, styles.activeTypeButton]}
-                    locations={[0.1, 1.0]}
-                    start={{ x: 0, y: 0.0 }}
-                    end={{ x: 1, y: 0 }}
-                  >
-                    <Typography
-                      customStyles={{ color: theme.t100, fontWeight: "bold" }}
-                    >
-                      Income
-                    </Typography>
-                  </LinearGradient>
-                ) : (
-                  <View style={styles.typeButton}>
-                    <Typography
-                      customStyles={{ color: "rgba(255, 255, 255, 0.4)" }}
-                    >
-                      Income
-                    </Typography>
-                  </View>
-                )}
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={{ flex: 1 }}
-                onPress={() => setTxType("expense")}
-              >
-                {txType === "expense" ? (
-                  <LinearGradient
-                    colors={[
-                      "rgba(255, 255, 255, 0.08)",
-                      "rgba(255, 255, 255, 0.02)",
-                    ]}
-                    style={[styles.typeButton, styles.activeTypeButton]}
-                  >
-                    <Typography
-                      customStyles={{
-                        color: theme.t100 || "#0070f3",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      Expense
-                    </Typography>
-                  </LinearGradient>
-                ) : (
-                  <View style={styles.typeButton}>
-                    <Typography
-                      customStyles={{ color: "rgba(255, 255, 255, 0.4)" }}
-                    >
-                      Expense
-                    </Typography>
-                  </View>
-                )}
-              </TouchableOpacity>
-            </View>
+            {/* Type Toggle — mismo estilo curvo que la gráfica de barras del Home */}
+            <SegmentedControl
+              containerClassName={isDark ? "bg-zinc-800/90" : "bg-slate-200"}
+              containerStyle={{ height: 52 }}
+              selectedTextClassName="text-theme font-bold"
+              textClassName={isDark ? "text-white" : "text-slate-500"}
+              indicatorClassName={
+                isDark ? "bg-zinc-900/80 border border-zinc-800" : "bg-white"
+              }
+              options={["Income", "Expense"]}
+              selectedIndex={txType === "income" ? 0 : 1}
+              onChange={(index) => setTxType(index === 0 ? "income" : "expense")}
+            />
 
             {/* Title / Transaction Name */}
             <InputText
@@ -492,27 +408,51 @@ export default function FormScreen() {
 
             {/* Bank selection */}
             <View>
-              <View style={{ flexDirection: "row", marginBottom: 8 }}>
-                <Typography customStyles={{ color: "#fff" }}>
+              <View style={styles.fieldLabelRow}>
+                <Text
+                  style={[styles.fieldLabel, { color: inputTheme.textPrimary }]}
+                >
                   Select Bank
-                </Typography>
-                <Typography customStyles={{ color: "#df1d31", marginLeft: 4 }}>
-                  *
-                </Typography>
+                </Text>
+                <Text style={styles.requiredAsterisk}>*</Text>
               </View>
               <Dropdown
-                style={styles.dropdown}
-                containerStyle={styles.dropdownListContainer}
-                itemTextStyle={{ color: "white" }}
-                placeholderStyle={{ color: "#666" }}
-                selectedTextStyle={{ color: "white" }}
-                activeColor="rgba(255,255,255,0.08)"
+                style={[
+                  styles.dropdown,
+                  {
+                    backgroundColor: inputTheme.inputBg,
+                    borderColor:
+                      focusedDropdown === "bank"
+                        ? inputTheme.inputBorderFocused
+                        : inputTheme.inputBorder,
+                  },
+                ]}
+                containerStyle={[
+                  styles.dropdownListContainer,
+                  {
+                    backgroundColor: inputTheme.dropdownListBg,
+                    borderColor: inputTheme.inputBorder,
+                  },
+                ]}
+                itemTextStyle={{ color: inputTheme.textPrimary, fontSize: 15 }}
+                placeholderStyle={{
+                  color: inputTheme.placeholderColor,
+                  fontSize: 15,
+                }}
+                selectedTextStyle={{
+                  color: inputTheme.textPrimary,
+                  fontSize: 15,
+                }}
+                iconColor={inputTheme.placeholderColor}
+                activeColor={inputTheme.dropdownActiveBg}
                 data={bankDropdownData}
                 maxHeight={250}
                 labelField="label"
                 valueField="value"
                 placeholder="Select a bank"
                 value={txBank}
+                onFocus={() => setFocusedDropdown("bank")}
+                onBlur={() => setFocusedDropdown(null)}
                 onChange={(item) => setTxBank(item.value)}
                 renderItem={(item) => (
                   <View
@@ -534,13 +474,19 @@ export default function FormScreen() {
                     />
                     <Typography
                       fontSize={12}
-                      customStyles={{ color: "#888", minWidth: 34 }}
+                      customStyles={{
+                        color: inputTheme.placeholderColor,
+                        minWidth: 34,
+                      }}
                     >
                       {item.code}
                     </Typography>
                     <Typography
                       fontSize={14}
-                      customStyles={{ color: "white", flex: 1 }}
+                      customStyles={{
+                        color: inputTheme.textPrimary,
+                        flex: 1,
+                      }}
                     >
                       {item.label}
                     </Typography>
@@ -550,10 +496,10 @@ export default function FormScreen() {
                   <Icon
                     name="piggy-bank"
                     library="MaterialCommunityIcons"
-                    size={20}
-                    color="white"
+                    size={18}
+                    color={inputTheme.placeholderColor}
                     variant="light"
-                    style={{ marginRight: 10 }}
+                    style={{ marginRight: 12 }}
                   />
                 )}
               />
@@ -561,68 +507,86 @@ export default function FormScreen() {
 
             {/* Category selection */}
             <View>
-              <View style={{ flexDirection: "row", marginBottom: 8 }}>
-                <Typography customStyles={{ color: "rgba(255,255,255,0.7)" }}>
+              <View style={styles.fieldLabelRow}>
+                <Text
+                  style={[styles.fieldLabel, { color: inputTheme.textPrimary }]}
+                >
                   Select Category
-                </Typography>
-                <Typography customStyles={{ color: "#df1d31", marginLeft: 4 }}>
-                  *
-                </Typography>
+                </Text>
+                <Text style={styles.requiredAsterisk}>*</Text>
               </View>
               <Dropdown
-                style={styles.dropdown}
-                containerStyle={styles.dropdownListContainer}
-                itemTextStyle={{ color: "white" }}
-                placeholderStyle={{ color: "#666" }}
-                selectedTextStyle={{ color: "white" }}
-                activeColor="rgba(255,255,255,0.08)"
+                style={[
+                  styles.dropdown,
+                  {
+                    backgroundColor: inputTheme.inputBg,
+                    borderColor:
+                      focusedDropdown === "category"
+                        ? inputTheme.inputBorderFocused
+                        : inputTheme.inputBorder,
+                  },
+                ]}
+                containerStyle={[
+                  styles.dropdownListContainer,
+                  {
+                    backgroundColor: inputTheme.dropdownListBg,
+                    borderColor: inputTheme.inputBorder,
+                  },
+                ]}
+                itemTextStyle={{ color: inputTheme.textPrimary, fontSize: 15 }}
+                placeholderStyle={{
+                  color: inputTheme.placeholderColor,
+                  fontSize: 15,
+                }}
+                selectedTextStyle={{
+                  color: inputTheme.textPrimary,
+                  fontSize: 15,
+                }}
+                iconColor={inputTheme.placeholderColor}
+                activeColor={inputTheme.dropdownActiveBg}
                 data={categoryDropdownData}
                 maxHeight={250}
                 labelField="label"
                 valueField="value"
                 placeholder="Select a category"
                 value={txCategory}
+                onFocus={() => setFocusedDropdown("category")}
+                onBlur={() => setFocusedDropdown(null)}
                 onChange={(item) => setTxCategory(item.value)}
                 renderLeftIcon={() => (
                   <Icon
                     name="layout-grid"
                     library="MaterialIcons"
-                    size={20}
-                    color="white"
+                    size={18}
+                    color={inputTheme.placeholderColor}
                     variant="light"
-                    style={{ marginRight: 10 }}
+                    style={{ marginRight: 12 }}
                   />
                 )}
               />
             </View>
 
             {/* Location Section */}
-            <View style={{ marginTop: 8 }}>
-              <Typography
-                customStyles={{
-                  color: "rgba(255,255,255,0.4)",
-                  letterSpacing: 1,
-                  marginBottom: 8,
-                  fontSize: 12,
-                }}
-              >
-                LOCATION
-              </Typography>
-              <Pressable
-                style={styles.actionBlockButton}
-                onPress={() => locationSheetRef.current?.present()}
-              >
+            <InputText
+              label="Location"
+              placeholder="Add location"
+              value={locationCoords ? "Location Added" : ""}
+              iconName={locationCoords ? "circle-check" : "map-pin"}
+              iconLibrary="Ionicons"
+              size="md"
+              onPress={() => locationSheetRef.current?.present()}
+              rightIcon={
                 <Icon
-                  name={locationCoords ? "circle-check" : "plus"}
+                  name={locationCoords ? "check" : "plus"}
                   library="Ionicons"
-                  size={28}
-                  color="white"
+                  size={18}
+                  color={
+                    locationCoords ? theme.t100 : inputTheme.placeholderColor
+                  }
+                  variant="light"
                 />
-                <Typography txtWhite customStyles={{ marginLeft: sizes.sm }}>
-                  {locationCoords ? "Location Added" : "Add location"}
-                </Typography>
-              </Pressable>
-            </View>
+              }
+            />
 
             {/* Description Textarea */}
             <InputText
@@ -635,31 +599,26 @@ export default function FormScreen() {
             />
 
             {/* Attach Receipt */}
-            <Pressable
-              style={[
-                styles.actionBlockButton,
-                { justifyContent: "space-between", paddingHorizontal: 16 },
-              ]}
+            <InputText
+              label="Receipt"
+              placeholder="Attach Receipt"
+              value={attachedReceipt ? "Receipt Attached" : ""}
+              iconName="receipt"
+              iconLibrary="Ionicons"
+              size="md"
               onPress={() => receiptSheetRef.current?.present()}
-            >
-              <View style={{ flexDirection: "row", alignItems: "center" }}>
+              rightIcon={
                 <Icon
-                  name="receipt"
+                  name={attachedReceipt ? "check" : "plus"}
                   library="Ionicons"
-                  size={24}
-                  color="white"
+                  size={18}
+                  color={
+                    attachedReceipt ? theme.t100 : inputTheme.placeholderColor
+                  }
+                  variant="light"
                 />
-                <Typography txtWhite customStyles={{ marginLeft: 12 }}>
-                  {attachedReceipt ? "Receipt Attached" : "Attach Receipt"}
-                </Typography>
-              </View>
-              <Icon
-                name={attachedReceipt ? "check" : "plus"}
-                library="Ionicons"
-                size={20}
-                color="white"
-              />
-            </Pressable>
+              }
+            />
           </View>
         ) : (
           /* CATEGORY FORM */
@@ -673,57 +632,25 @@ export default function FormScreen() {
               size="md"
             />
 
-            <View>
-              <Typography
-                customStyles={{
-                  color: "rgba(255,255,255,0.7)",
-                  marginBottom: 8,
-                }}
-              >
-                Icon Name (Lucide)
-              </Typography>
-              <TextInput
-                style={[
-                  styles.input,
-                  {
-                    backgroundColor: "rgba(255,255,255,0.03)",
-                    color: "white",
-                    borderColor: "rgba(255,255,255,0.1)",
-                  },
-                ]}
-                placeholder="Ex. layout-grid"
-                placeholderTextColor="#666"
-                value={catIcon}
-                onChangeText={setCatIcon}
-                autoCapitalize="none"
-              />
-            </View>
+            <InputText
+              label="Icon Name (Lucide)"
+              placeholder="Ex. layout-grid"
+              value={catIcon}
+              onChangeText={setCatIcon}
+              autoCapitalize="none"
+              iconName="sparkles"
+              size="md"
+            />
 
-            <View>
-              <Typography
-                customStyles={{
-                  color: "rgba(255,255,255,0.7)",
-                  marginBottom: 8,
-                }}
-              >
-                Color (Hex)
-              </Typography>
-              <TextInput
-                style={[
-                  styles.input,
-                  {
-                    backgroundColor: "rgba(255,255,255,0.03)",
-                    color: "white",
-                    borderColor: "rgba(255,255,255,0.1)",
-                  },
-                ]}
-                placeholder="#FF0000"
-                placeholderTextColor="#666"
-                value={catColor}
-                onChangeText={setCatColor}
-                autoCapitalize="none"
-              />
-            </View>
+            <InputText
+              label="Color (Hex)"
+              placeholder="#FF0000"
+              value={catColor}
+              onChangeText={setCatColor}
+              autoCapitalize="none"
+              iconName="palette"
+              size="md"
+            />
           </View>
         )}
 
@@ -840,18 +767,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     fontSize: 16,
   },
+  fieldLabelRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  fieldLabel: {
+    fontSize: 14,
+    fontWeight: "500",
+  },
+  requiredAsterisk: {
+    color: "#df1d31",
+    marginLeft: 4,
+    fontSize: 14,
+    fontWeight: "600",
+  },
   dropdown: {
-    height: 50,
-    backgroundColor: "rgba(255,255,255,0.03)",
+    height: 54,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
-    borderRadius: 8,
-    paddingHorizontal: 12,
+    borderRadius: 14,
+    paddingHorizontal: 16,
   },
   dropdownListContainer: {
-    backgroundColor: "#100F14",
-    borderColor: "rgba(255,255,255,0.1)",
-    borderRadius: 8,
+    borderWidth: 1,
+    borderRadius: 14,
+    overflow: "hidden",
   },
   actionBlockButton: {
     flexDirection: "row",

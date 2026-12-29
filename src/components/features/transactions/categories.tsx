@@ -2,6 +2,7 @@ import { FlatList, View } from "react-native";
 import CategoryCard from "@/components/features/transactions/category-card";
 import useTheme from "@/hooks/useTheme";
 import { useCategoriesStore } from "@/stores/useCategoriesStore";
+import { TAB_BAR_BOTTOM_SPACER } from "@/components/layout/global-container";
 
 export default function Categories() {
   const { sizes, globalStyles } = useTheme();
@@ -13,7 +14,7 @@ export default function Categories() {
         flex: 1,
         justifyContent: "flex-start",
         alignItems: "flex-start",
-        backgroundColor: "none",
+        backgroundColor: "transparent",
         gap: 8,
         paddingTop: sizes.lg,
       }}
@@ -34,8 +35,9 @@ export default function Categories() {
           />
         )}
         ItemSeparatorComponent={() => <View style={{ height: sizes.sm }} />}
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={{
-          paddingBottom: 10,
+          paddingBottom: TAB_BAR_BOTTOM_SPACER,
         }}
       />
     </View>

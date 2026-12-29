@@ -42,6 +42,7 @@ interface AvatarProps {
   size?: string | number;
   borderWidth?: number;
   borderColor?: string;
+  accessibilityLabel?: string;
 }
 
 interface TypographyProps {
@@ -392,6 +393,10 @@ interface CategoryCardProps {
 interface GoalLgProps {
   title: string;
   status: GoalStatus;
+  category?: string;
+  progressPercent?: number;
+  onAddPress?: () => void;
+  onDetailsPress?: () => void;
 }
 
 interface TitleCustomProps extends IconBase {

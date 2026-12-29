@@ -1,5 +1,19 @@
-import { StatusBar, View, StyleSheet, LayoutChangeEvent } from "react-native";
+import {
+  StatusBar,
+  View,
+  StyleSheet,
+  LayoutChangeEvent,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  interpolate,
+  Extrapolation,
+  SharedValue,
+} from "react-native-reanimated";
 import {
   useSafeAreaInsets,
   SafeAreaView,
@@ -12,22 +26,43 @@ cssInterop(SafeAreaView, {
   className: "style",
 });
 
+const FADE_HEIGHT = 24;
+
+/** Espacio inferior estándar para dejar ~15px libres por encima de la barra flotante */
+export const TAB_BAR_BOTTOM_SPACER = 45;
+
+export function useHeaderScroll() {
+  const scrollY = useSharedValue(0);
+
+  const onScroll = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      scrollY.value = event.nativeEvent.contentOffset.y;
+    },
+    [scrollY],
+  );
+
+  return { scrollY, onScroll };
+}
+
 interface GlobalContainerProps {
   children: React.ReactNode;
   /** Elemento header (e.g. TitleCustom) que se renderiza flotante con efecto fade */
   header?: React.ReactNode;
+  /** SharedValue del scroll vertical para mostrar el degradado dinámicamente al hacer scroll */
+  scrollY?: SharedValue<number>;
 }
 
 /**
  * GlobalContainer
  *
  * Contenedor raíz de cada pantalla. Cuando se pasa un `header`, este se renderiza
- * flotante en la parte superior con un degradado de desvanecimiento (efecto niebla) debajo.
- * El contenido scrolleable que pasa por debajo se desvanece suavemente antes de llegar al título.
+ * fijo en la parte superior con un degradado de desvanecimiento en flujo normal debajo
+ * cuya opacidad aparece suavemente al hacer scroll (`scrollY > 0`).
  */
 export default function GlobalContainer({
   children,
   header,
+  scrollY,
 }: GlobalContainerProps) {
   const { isDark } = useTheme();
   const insets = useSafeAreaInsets();
@@ -35,20 +70,18 @@ export default function GlobalContainer({
 
   const bgColor = isDark ? "#09090b" : "#E5E8EF";
 
-  // Degradado de desvanecimiento con curva suave: sólido arriba -> transparente abajo
+  // Degradado continuo en flujo normal: sólido arriba -> transparente abajo
   const fadeColors: [string, string, ...string[]] = isDark
     ? [
         "rgba(9, 9, 11, 1)",
-        "rgba(9, 9, 11, 0.88)",
-        "rgba(9, 9, 11, 0.55)",
-        "rgba(9, 9, 11, 0.2)",
+        "rgba(9, 9, 11, 0.72)",
+        "rgba(9, 9, 11, 0.28)",
         "rgba(9, 9, 11, 0)",
       ]
     : [
         "rgba(229, 232, 239, 1)",
-        "rgba(229, 232, 239, 0.88)",
-        "rgba(229, 232, 239, 0.55)",
-        "rgba(229, 232, 239, 0.2)",
+        "rgba(229, 232, 239, 0.72)",
+        "rgba(229, 232, 239, 0.28)",
         "rgba(229, 232, 239, 0)",
       ];
 
@@ -61,6 +94,13 @@ export default function GlobalContainer({
     },
     [headerHeight],
   );
+
+  const fadeAnimatedStyle = useAnimatedStyle(() => {
+    const y = scrollY ? scrollY.value : 0;
+    return {
+      opacity: interpolate(y, [0, 20], [0, 1], Extrapolation.CLAMP),
+    };
+  }, [scrollY]);
 
   return (
     <SafeAreaView
@@ -75,7 +115,7 @@ export default function GlobalContainer({
       >
         {header ? (
           <>
-            {/* Espaciador exacto del alto del header para que el scroll pase bajo el degradado sin cortes bruscos */}
+            {/* Espaciador exacto del alto del bloque sólido del header */}
             <View
               style={{
                 height: headerHeight,
@@ -86,27 +126,28 @@ export default function GlobalContainer({
             {/* Contenido scrolleable */}
             {children}
 
-            {/* Header flotante con fondo sólido y degradado suave debajo */}
-            <View
-              onLayout={onHeaderLayout}
-              style={[
-                styles.headerOverlay,
-                { backgroundColor: bgColor },
-              ]}
-              pointerEvents="box-none"
-            >
-              {/* El contenido real del header */}
-              <View pointerEvents="auto">
+            {/* Header flotante con bloque sólido y degradado en flujo normal debajo */}
+            <View style={styles.headerOverlay} pointerEvents="box-none">
+              <View
+                onLayout={onHeaderLayout}
+                style={[styles.headerContent, { backgroundColor: bgColor }]}
+                pointerEvents="auto"
+              >
                 {header}
               </View>
 
-              {/* Gradiente de desvanecimiento suave (efecto niebla) debajo del header */}
-              <LinearGradient
-                colors={fadeColors}
-                locations={[0, 0.25, 0.55, 0.8, 1]}
-                style={styles.fadeGradient}
+              {/* Gradiente de desvanecimiento suave que aparece al scrollear */}
+              <Animated.View
+                style={[styles.fadeContainer, fadeAnimatedStyle]}
                 pointerEvents="none"
-              />
+              >
+                <LinearGradient
+                  colors={fadeColors}
+                  locations={[0, 0.35, 0.72, 1]}
+                  style={styles.fadeGradient}
+                  pointerEvents="none"
+                />
+              </Animated.View>
             </View>
           </>
         ) : (
@@ -128,14 +169,17 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 10,
+  },
+  headerContent: {
     paddingHorizontal: 20,
     paddingTop: 8,
+    paddingBottom: 6,
+  },
+  fadeContainer: {
+    height: FADE_HEIGHT,
+    width: "100%",
   },
   fadeGradient: {
-    height: 28,
-    position: "absolute",
-    bottom: -28,
-    left: 0,
-    right: 0,
+    flex: 1,
   },
 });

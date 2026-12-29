@@ -22,15 +22,11 @@ export const LogoHeader = () => {
       </TouchableOpacity>
       <Logo />
       <View style={{ alignItems: "center", marginTop: 20 }}>
-        <Text className="text-2xl font-bold">
-          Welcome Back!
-        </Text>
+        <Text className="text-2xl font-bold">Sign in to your account</Text>
         <Text
           className={`text-base font-medium ${isDark ? "text-[#00bcd4]" : "text-theme"}`}
-          
-          //ustomStyles={{ color: isDark ? "#00bcd4" : theme.t100 }}
         >
-          Welcome back we missed you
+          Track your balance, goals, and expenses
         </Text>
       </View>
     </View>

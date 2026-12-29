@@ -10,7 +10,6 @@ import Svg, {
 import { capitalizeFirstLetter } from "@/utils/capitalizeFirstLetter";
 import { CustomBadgeProps } from "@/types/interface";
 import { BasesSize } from "@/types/type";
-import useTheme from "@/hooks/useTheme";
 import { getVenezuelanBank } from "@/constants/venezuelanBanks";
 
 // Bancos o plataformas internacionales fuera del catálogo SUDEBAN
@@ -31,12 +30,10 @@ const strokeWidth = 1;
 
 export default function CustomBadge({
   bankName,
-  size = "sm",
+  size = "md",
   width,
   height,
 }: CustomBadgeProps) {
-  const { sizes } = useTheme();
-
   const venezuelanBank = useMemo(() => getVenezuelanBank(bankName), [bankName]);
   const displayLabel = venezuelanBank
     ? venezuelanBank.shortName
@@ -47,27 +44,16 @@ export default function CustomBadge({
       BasesSize,
       {
         height: number;
-        width: number;
+        paddingHorizontal: number;
         fontSize: number;
-        paddingHorizonta: number;
       }
     > = {
-      sm: { height: 18, width: 54, fontSize: 10, paddingHorizonta: 2 },
-      md: {
-        height: 20,
-        width: 60,
-        fontSize: sizes.sm || 12,
-        paddingHorizonta: sizes.xs,
-      },
-      lg: {
-        height: 22,
-        width: 66,
-        fontSize: sizes.md || 16,
-        paddingHorizonta: sizes.md,
-      },
+      sm: { height: 22, paddingHorizontal: 8, fontSize: 10 },
+      md: { height: 26, paddingHorizontal: 10, fontSize: 12 },
+      lg: { height: 32, paddingHorizontal: 14, fontSize: 14 },
     };
 
-    const currentConfig = sizeConfig[size as BasesSize] || sizeConfig.sm;
+    const currentConfig = sizeConfig[size as BasesSize] || sizeConfig.md;
 
     const computedHeight = height ?? currentConfig.height;
 
@@ -76,9 +62,9 @@ export default function CustomBadge({
       ? computedHeight * (currentConfig.fontSize / currentConfig.height)
       : currentConfig.fontSize;
 
-    const autoWidth = Math.max(
-      currentConfig.width,
-      Math.ceil(displayLabel.length * computedFontSize * 0.68 + 16),
+    const autoWidth = Math.ceil(
+      displayLabel.length * computedFontSize * 0.65 +
+        currentConfig.paddingHorizontal * 2,
     );
     const computedWidth = width ?? autoWidth;
 
@@ -87,7 +73,7 @@ export default function CustomBadge({
       finalHeight: computedHeight,
       finalFontSize: computedFontSize,
     };
-  }, [size, sizes, width, height, displayLabel]);
+  }, [size, width, height, displayLabel]);
 
   // Prioriza el catálogo oficial venezolano, luego plataformas internacionales, luego gris por defecto
   const colors =
@@ -135,9 +121,9 @@ export default function CustomBadge({
         <SvgText
           fill={`url(#${gradientId})`}
           fontSize={finalFontSize}
-          fontWeight="bold"
+          fontWeight="600"
           x="50%"
-          y="58%" // Ajuste manual para centrado visual
+          y="54%" // Ajuste visual para centrado vertical
           textAnchor="middle"
           alignmentBaseline="middle"
         >

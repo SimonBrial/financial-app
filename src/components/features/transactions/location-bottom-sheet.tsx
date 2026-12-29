@@ -1,12 +1,10 @@
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback } from "react";
 import {
   View,
   StyleSheet,
   Alert,
-  ActivityIndicator,
   Modal,
-  TextInput,
-  Pressable,
+  Keyboard,
 } from "react-native";
 import * as Location from "expo-location";
 import {
@@ -14,10 +12,12 @@ import {
   BottomSheetModal,
   BottomSheetView,
 } from "@gorhom/bottom-sheet";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Typography from "@/components/ui/typography";
-import Icon from "@/components/ui/app-icon";
 import Button from "@/components/ui/button-own";
 import CustomMap from "@/components/ui/custom-map";
+import ModalItems from "@/components/layout/modal-items";
+import InputText from "@/components/ui/input-text";
 import useTheme from "@/hooks/useTheme";
 
 interface LocationBottomSheetProps {
@@ -35,15 +35,14 @@ export default function LocationBottomSheet({
   onLocationSelected,
   title = "Location",
 }: LocationBottomSheetProps) {
-  const { sizes, globalStyles, theme } = useTheme();
+  const { sizes, theme } = useTheme();
+  const insets = useSafeAreaInsets();
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [isMapFullscreen, setIsMapFullscreen] = useState(false);
 
   // Default coords to center on map if no location exists
   const [tempLat, setTempLat] = useState(37.78825);
   const [tempLng, setTempLng] = useState(-122.4324);
-
-  const snapPoints = useMemo(() => ["35%"], []);
 
   const handleUseCurrentLocation = async () => {
     sheetRef.current?.dismiss();
@@ -89,13 +88,19 @@ export default function LocationBottomSheet({
     <>
       <BottomSheetModal
         ref={sheetRef}
-        index={0}
-        snapPoints={snapPoints}
+        enableDynamicSizing={true}
+        enableOverDrag={false}
+        enablePanDownToClose={true}
         backdropComponent={renderBackdrop}
         backgroundStyle={{ backgroundColor: "#100F14" }}
         handleIndicatorStyle={{ backgroundColor: "rgba(255,255,255,0.5)" }}
       >
-        <BottomSheetView style={styles.contentContainer}>
+        <BottomSheetView
+          style={[
+            styles.contentContainer,
+            { paddingBottom: Math.max(insets.bottom + 16, 28) },
+          ]}
+        >
           <Typography
             fontSize={sizes.lg}
             txtWhite
@@ -105,71 +110,31 @@ export default function LocationBottomSheet({
             {title}
           </Typography>
 
-          <Pressable
-            style={styles.modalItem}
+          <ModalItems
+            name="locate-fixed"
+            library="MaterialIcons"
+            title="Use Current Location"
+            description="Get location from GPS"
+            variant="light"
+            color="white"
+            iconSize={26}
+            loading={isLoadingLocation}
             onPress={handleUseCurrentLocation}
-            disabled={isLoadingLocation}
-          >
-            <View
-              style={[
-                styles.iconWrapper,
-                { backgroundColor: "rgba(255,255,255,0.05)" },
-              ]}
-            >
-              {isLoadingLocation ? (
-                <ActivityIndicator size="small" color="white" />
-              ) : (
-                <Icon
-                  name="locate-fixed"
-                  library="MaterialIcons"
-                  size={24}
-                  color="white"
-                />
-              )}
-            </View>
-            <View style={styles.textWrapper}>
-              <Typography txtWhite bold>
-                Use Current Location
-              </Typography>
-              <Typography
-                customStyles={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }}
-              >
-                Get location from GPS
-              </Typography>
-            </View>
-          </Pressable>
+          />
 
-          <Pressable
-            style={styles.modalItem}
+          <ModalItems
+            name="map"
+            library="MaterialIcons"
+            title="Add Manually"
+            description="Select on map"
+            variant="light"
+            color="white"
+            iconSize={26}
             onPress={() => {
               sheetRef.current?.dismiss();
               setIsMapFullscreen(true);
             }}
-          >
-            <View
-              style={[
-                styles.iconWrapper,
-                { backgroundColor: "rgba(255,255,255,0.05)" },
-              ]}
-            >
-              <Icon
-                name="map"
-                library="MaterialIcons"
-                size={24}
-                color="white"
-              />
-            </View>
-            <View style={styles.textWrapper}>
-              <Typography txtWhite bold>
-                Add Manually
-              </Typography>
-              <Typography
-                customStyles={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }}
-              >
-                Select on map
-              </Typography>
-            </View>
-          </Pressable>
+          />
         </BottomSheetView>
       </BottomSheetModal>
 
@@ -182,18 +147,24 @@ export default function LocationBottomSheet({
       >
         <View style={{ flex: 1, backgroundColor: "#100F14" }}>
           {/* Search Bar Overlay */}
-          <View style={styles.searchBarContainer}>
-            <Icon
-              name="search"
-              library="Ionicons"
-              size={20}
-              color="#888"
-              variant="light"
-            />
-            <TextInput
+          <View
+            style={{
+              position: "absolute",
+              top: Math.max(insets.top + 12, 50),
+              left: 20,
+              right: 20,
+              zIndex: 100,
+            }}
+          >
+            <InputText
+              iconName="search"
+              iconLibrary="Ionicons"
               placeholder="Search address or place..."
-              placeholderTextColor="#888"
-              style={{ flex: 1, marginLeft: 10, color: "white", fontSize: 16 }}
+              accessibilityLabel="Search address or place"
+              returnKeyType="search"
+              clearButtonMode="while-editing"
+              onSubmitEditing={() => Keyboard.dismiss()}
+              size="md"
             />
           </View>
 
@@ -247,8 +218,8 @@ export default function LocationBottomSheet({
 
 const styles = StyleSheet.create({
   contentContainer: {
-    padding: 16,
-    gap: 12,
+    paddingHorizontal: 20,
+    paddingTop: 12,
   },
   modalItem: {
     flexDirection: "row",

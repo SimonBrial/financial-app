@@ -4,6 +4,7 @@ import {
   RichText,
   Toolbar,
   useEditorBridge,
+  useBridgeState,
   TenTapStartKit,
 } from "@10play/tentap-editor";
 import { useRouter } from "expo-router";
@@ -34,6 +35,8 @@ export default function TransactionDescription() {
     } as any,
   });
 
+  const editorState = useBridgeState(editor);
+
   // Inyectamos CSS para forzar el color del texto a blanco dentro del WebView
   useEffect(() => {
     if (editor) {
@@ -56,12 +59,17 @@ export default function TransactionDescription() {
           pointer-events: none;
           height: 0;
         }
-        .ProseMirror:focus {
+        .ProseMirror:focus:not(:focus-visible) {
           outline: none;
+        }
+        .ProseMirror:focus-visible {
+          outline: 2px solid ${theme.t100};
+          outline-offset: -2px;
+          border-radius: 16px;
         }
       `);
     }
-  }, [editor, globalStyles.bgContainerStart]);
+  }, [editor, globalStyles.bgContainerStart, theme.t100]);
 
   return (
     <View style={{ flex: 1, backgroundColor: globalStyles.bgContainerStart }}>
@@ -104,7 +112,15 @@ export default function TransactionDescription() {
           />
         </View>
 
-        <View style={styles.editorContainer}>
+        <View
+          style={[
+            styles.editorContainer,
+            editorState.isFocused && {
+              borderColor: theme.t100,
+              borderWidth: 1.5,
+            },
+          ]}
+        >
           {/* Editor de Texto Enriquecido */}
           <RichText editor={editor} />
         </View>

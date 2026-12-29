@@ -9,10 +9,18 @@ export default function Avatar({
   source,
   borderWidth,
   borderColor,
+  accessibilityLabel = "User avatar",
 }: AvatarProps) {
   const { theme } = useTheme();
+  const containerAccessibilityLabel = hasNotification
+    ? `${accessibilityLabel}, unread notifications`
+    : accessibilityLabel;
+
   return (
     <View
+      accessible={true}
+      accessibilityRole="image"
+      accessibilityLabel={containerAccessibilityLabel}
       style={{
         //borderColor: theme.t100,
         ...styles.container,
@@ -20,6 +28,7 @@ export default function Avatar({
     >
       <Image
         source={source ? source : require("../../assets/img/avatar.jpg")}
+        accessibilityLabel={accessibilityLabel}
         style={{
           width: (size ?? 40) as any,
           height: (size ?? 40) as any,
@@ -28,14 +37,16 @@ export default function Avatar({
       />
       {hasNotification && (
         <View
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no"
           style={[
             styles.signal,
             {
               borderWidth: borderWidth ?? 1,
-              borderColor: borderColor ?? borderColor,
+              borderColor: borderColor ?? "transparent",
             },
           ]}
-        ></View>
+        />
       )}
     </View>
   );

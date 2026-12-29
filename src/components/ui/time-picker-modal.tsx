@@ -17,6 +17,7 @@ import {
   BottomSheetModal,
   BottomSheetView,
 } from "@gorhom/bottom-sheet";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Picker } from "react-native-wheel-pick";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import Typography from "./typography";
@@ -127,12 +128,11 @@ export default function TimePickerModal({
   initialTime = "12:00 AM",
 }: TimePickerModalProps) {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
 
   const [selectedHour, setSelectedHour] = useState<string>("12");
   const [selectedMinute, setSelectedMinute] = useState<string>("00");
   const [selectedPeriod, setSelectedPeriod] = useState<string>("AM");
-
-  const snapPoints = useMemo(() => ["45%"], []);
 
   // 1. Data Ranges (strings)
   const hours = useMemo(
@@ -241,14 +241,20 @@ export default function TimePickerModal({
   return (
     <BottomSheetModal
       ref={sheetRef}
-      index={0}
-      snapPoints={snapPoints}
+      enableDynamicSizing={true}
+      enableOverDrag={false}
+      enablePanDownToClose={true}
       backdropComponent={renderBackdrop}
       backgroundStyle={{ backgroundColor: "#1C1C1E" }} // Dark background
       handleIndicatorStyle={{ backgroundColor: "rgba(255,255,255,0.5)" }}
       enableContentPanningGesture={false}
     >
-      <BottomSheetView style={styles.container}>
+      <BottomSheetView
+        style={[
+          styles.container,
+          { paddingBottom: Math.max(insets.bottom + 16, 32) },
+        ]}
+      >
         <Typography bold txtWhite fontSize={18} customStyles={styles.title}>
           Select Time
         </Typography>
@@ -314,9 +320,7 @@ const jsStyles = StyleSheet.create({
 const styles = StyleSheet.create({
   container: {
     padding: 20,
-    paddingBottom: 40,
     alignItems: "center",
-    flex: 1,
   },
   title: {
     marginBottom: 16,

@@ -119,11 +119,11 @@ export default function CategoryCard({
                 color={color}
               />
             )}
-            <Badge
+            {/* <Badge
               text={categoryCreationDate} //"27 MAR 2026"
               type="flat"
               color={globalStyles.subtitle}
-            />
+            /> */}
           </View>
         </View>
       </View>

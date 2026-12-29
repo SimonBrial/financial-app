@@ -1,8 +1,13 @@
-import React, { useCallback, useMemo } from "react";
-import { View, StyleSheet, Pressable, Alert } from "react-native";
-import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet";
+import React, { useCallback } from "react";
+import { StyleSheet, Alert } from "react-native";
+import {
+  BottomSheetBackdrop,
+  BottomSheetModal,
+  BottomSheetView,
+} from "@gorhom/bottom-sheet";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Typography from "@/components/ui/typography";
-import Icon from "@/components/ui/app-icon";
+import ModalItems from "@/components/layout/modal-items";
 import useTheme from "@/hooks/useTheme";
 
 interface ReceiptBottomSheetProps {
@@ -17,8 +22,7 @@ export default function ReceiptBottomSheet({
   title = "Attach Receipt",
 }: ReceiptBottomSheetProps) {
   const { sizes } = useTheme();
-
-  const snapPoints = useMemo(() => ["35%"], []);
+  const insets = useSafeAreaInsets();
 
   const handleTakePhoto = () => {
     sheetRef.current?.dismiss();
@@ -51,19 +55,25 @@ export default function ReceiptBottomSheet({
         opacity={0.6}
       />
     ),
-    []
+    [],
   );
 
   return (
     <BottomSheetModal
       ref={sheetRef}
-      index={0}
-      snapPoints={snapPoints}
+      enableDynamicSizing={true}
+      enableOverDrag={false}
+      enablePanDownToClose={true}
       backdropComponent={renderBackdrop}
       backgroundStyle={{ backgroundColor: "#100F14" }}
       handleIndicatorStyle={{ backgroundColor: "rgba(255,255,255,0.5)" }}
     >
-      <BottomSheetView style={styles.contentContainer}>
+      <BottomSheetView
+        style={[
+          styles.contentContainer,
+          { paddingBottom: Math.max(insets.bottom + 16, 28) },
+        ]}
+      >
         <Typography
           fontSize={sizes.lg}
           txtWhite
@@ -73,29 +83,27 @@ export default function ReceiptBottomSheet({
           {title}
         </Typography>
 
-        <Pressable style={styles.modalItem} onPress={handleTakePhoto}>
-          <View style={[styles.iconWrapper, { backgroundColor: "rgba(255,255,255,0.05)" }]}>
-            <Icon name="camera" library="Ionicons" size={24} color="white" />
-          </View>
-          <View style={styles.textWrapper}>
-            <Typography txtWhite bold>Take Photo</Typography>
-            <Typography customStyles={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }}>
-              Use camera to snap a receipt
-            </Typography>
-          </View>
-        </Pressable>
+        <ModalItems
+          name="camera"
+          library="Ionicons"
+          title="Take Photo"
+          description="Use camera to snap a receipt"
+          variant="light"
+          color="white"
+          iconSize={26}
+          onPress={handleTakePhoto}
+        />
 
-        <Pressable style={styles.modalItem} onPress={handleChooseFromGallery}>
-          <View style={[styles.iconWrapper, { backgroundColor: "rgba(255,255,255,0.05)" }]}>
-            <Icon name="image" library="Ionicons" size={24} color="white" />
-          </View>
-          <View style={styles.textWrapper}>
-            <Typography txtWhite bold>Choose from Gallery</Typography>
-            <Typography customStyles={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }}>
-              Select a receipt photo from gallery
-            </Typography>
-          </View>
-        </Pressable>
+        <ModalItems
+          name="image"
+          library="Ionicons"
+          title="Choose from Gallery"
+          description="Select a receipt photo from gallery"
+          variant="light"
+          color="white"
+          iconSize={26}
+          onPress={handleChooseFromGallery}
+        />
       </BottomSheetView>
     </BottomSheetModal>
   );
@@ -103,27 +111,7 @@ export default function ReceiptBottomSheet({
 
 const styles = StyleSheet.create({
   contentContainer: {
-    padding: 16,
-    gap: 12,
-  },
-  modalItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 12,
-    borderRadius: 8,
-    backgroundColor: "rgba(255,255,255,0.02)",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.05)",
-  },
-  iconWrapper: {
-    width: 44,
-    height: 44,
-    borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 12,
-  },
-  textWrapper: {
-    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 12,
   },
 });

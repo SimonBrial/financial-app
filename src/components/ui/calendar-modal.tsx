@@ -5,6 +5,7 @@ import {
   BottomSheetModal,
   BottomSheetView,
 } from "@gorhom/bottom-sheet";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import dayjs from "dayjs";
 import Typography from "./typography";
 import Icon from "@/components/ui/app-icon";
@@ -23,6 +24,7 @@ export default function CalendarModal({
   initialDate,
 }: CalendarModalProps) {
   const { sizes, theme } = useTheme();
+  const insets = useSafeAreaInsets();
 
   // Standardize the initial date or default to today
   const defaultDate = useMemo(() => {
@@ -35,8 +37,6 @@ export default function CalendarModal({
     defaultDate.startOf("month"),
   );
   const [selectedDate, setSelectedDate] = useState(defaultDate);
-
-  const snapPoints = useMemo(() => ["65%"], []);
 
   // Compute days in the current month grid
   const gridDays = useMemo(() => {
@@ -89,13 +89,19 @@ export default function CalendarModal({
   return (
     <BottomSheetModal
       ref={sheetRef}
-      index={0}
-      snapPoints={snapPoints}
+      enableDynamicSizing={true}
+      enableOverDrag={false}
+      enablePanDownToClose={true}
       backdropComponent={renderBackdrop}
       backgroundStyle={{ backgroundColor: "#100F14" }}
       handleIndicatorStyle={{ backgroundColor: "rgba(255,255,255,0.5)" }}
     >
-      <BottomSheetView style={styles.container}>
+      <BottomSheetView
+        style={[
+          styles.container,
+          { paddingBottom: Math.max(insets.bottom + 16, 32) },
+        ]}
+      >
         {/* Month & Year Header Selector */}
         <View style={styles.header}>
           <TouchableOpacity

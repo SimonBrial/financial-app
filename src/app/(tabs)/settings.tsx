@@ -1,5 +1,8 @@
 import { TouchableOpacity, View, ScrollView, StyleSheet } from "react-native";
-import GlobalContainer from "@/components/layout/global-container";
+import GlobalContainer, {
+  TAB_BAR_BOTTOM_SPACER,
+  useHeaderScroll,
+} from "@/components/layout/global-container";
 import useTheme from "../../hooks/useTheme";
 import TitleCustom from "@/components/layout/title-custom";
 import Avatar from "../../components/ui/avatar";
@@ -133,8 +136,11 @@ export default function Settings() {
     );
   };
 
+  const { scrollY, onScroll } = useHeaderScroll();
+
   return (
     <GlobalContainer
+      scrollY={scrollY}
       header={
         <TitleCustom
           title="Settings"
@@ -145,7 +151,12 @@ export default function Settings() {
     >
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: sizes.xl }}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{
+          paddingTop: 12,
+          paddingBottom: TAB_BAR_BOTTOM_SPACER,
+        }}
       >
         {/* Profile Card */}
         <TouchableOpacity

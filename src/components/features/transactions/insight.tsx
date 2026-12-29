@@ -1,7 +1,6 @@
 import {
   TouchableWithoutFeedback,
-  ScrollView,
-  StyleSheet,
+  FlatList,
   View,
 } from "react-native";
 import { useSharedValue } from "react-native-reanimated";
@@ -10,6 +9,7 @@ import useTheme from "@/hooks/useTheme";
 import DonutChart from "@/components/charts/donut-chart";
 import SpendingCategoryCard from "@/components/features/transactions/spending-category-card";
 import { useBudgetStore } from "@/stores/useBudgetStore"; // Importar Zustand
+import { TAB_BAR_BOTTOM_SPACER } from "@/components/layout/global-container";
 
 export default function Insight() {
   const { sizes, theme, globalStyles, isDark } = useTheme();
@@ -119,17 +119,14 @@ export default function Insight() {
     );
   };
 
-  return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: "transparent" }}
-      showsVerticalScrollIndicator={false}
-    >
+  const renderHeader = () => (
+    <>
       <View
         style={{
           height: 280,
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "none",
+          backgroundColor: "transparent",
         }}
       >
         {/* Touchable para deseleccionar al tocar fuera */}
@@ -189,33 +186,37 @@ export default function Insight() {
           {totalAmount.toFixed(2)} $
         </Typography>
       </View>
+    </>
+  );
 
-      {/* ... [El resto de la UI (SPENDING BY CATEGORY, Generate report) queda igual] ... */}
+  return (
+    <FlatList
+      data={insights}
+      keyExtractor={(item) => item.id}
+      style={{ flex: 1, backgroundColor: "transparent" }}
+      showsVerticalScrollIndicator={false}
+      ListHeaderComponent={renderHeader}
+      ListFooterComponent={<View style={{ height: TAB_BAR_BOTTOM_SPACER }} />}
+      renderItem={({ item: ins, index }) => {
+        // Calcular dinámicamente si se acerca al límite (ej. 80%)
+        const isApproaching =
+          ins.amount / ins.limit >= 0.8 && ins.amount <= ins.limit;
 
-      <View>
-        {insights.map((ins, index) => {
-          // Calcular dinámicamente si se acerca al límite (ej. 80%)
-          const isApproaching =
-            ins.amount / ins.limit >= 0.8 && ins.amount <= ins.limit;
-
-          return (
-            <SpendingCategoryCard
-              key={ins.id}
-              index={index}
-              title={ins.title}
-              amount={ins.amount}
-              limit={ins.limit}
-              color={ins.color}
-              iconName={ins.icon}
-              library={ins.library}
-              selected={selectedIndex}
-              approachingLimit={isApproaching}
-              onPress={(i) => setSelectedIndex(i === selectedIndex ? null : i)}
-            />
-          );
-        })}
-      </View>
-      <View style={{ height: 50 }} />
-    </ScrollView>
+        return (
+          <SpendingCategoryCard
+            index={index}
+            title={ins.title}
+            amount={ins.amount}
+            limit={ins.limit}
+            color={ins.color}
+            iconName={ins.icon}
+            library={ins.library}
+            selected={selectedIndex}
+            approachingLimit={isApproaching}
+            onPress={(i) => setSelectedIndex(i === selectedIndex ? null : i)}
+          />
+        );
+      }}
+    />
   );
 }

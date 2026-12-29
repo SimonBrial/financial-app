@@ -10,9 +10,15 @@ import { Text } from "../../ui/text";
 import { FileSearchCorner, Plus, Info } from "lucide-react-native";
 import GoalMedalGlow from "./goal-medal-glow";
 
-export default function GoalCardLg({ title, status }: GoalLgProps) {
-  const { sizes, globalStyles, complete, inProgress, isDark } =
-    useTheme();
+export default function GoalCardLg({
+  title,
+  status,
+  category = "General",
+  progressPercent = 0,
+  onAddPress,
+  onDetailsPress,
+}: GoalLgProps) {
+  const { sizes, globalStyles, complete, isDark } = useTheme();
   if (status === "Completed") {
     return (
       <View
@@ -22,9 +28,9 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
           <View className="w-1/2">
             <View
               className="flex-row gap-2 mb-3"
-              //style={{ flexDirection: "row", gap: 10, marginBottom: 10 }}
+            //style={{ flexDirection: "row", gap: 10, marginBottom: 10 }}
             >
-              <Badge text="Category" color="gray" type="filled" size="sm" />
+              <Badge text={category} color="gray" type="filled" size="sm" />
               <Badge
                 text="Complete"
                 color={complete.c100}
@@ -42,6 +48,7 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
             <Button
               size="lg"
               variant="outline"
+              onPress={onDetailsPress}
               className="border border-completed flex-row justify-center items-center gap-2 rounded-lg"
             >
               <Icon className="text-completed" as={FileSearchCorner} />
@@ -66,7 +73,7 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
         <View style={{ flexDirection: "row", gap: 20, width: "100%" }}>
           <View style={{ width: "50%" }}>
             <View style={{ flexDirection: "row", gap: 10, marginBottom: 10 }}>
-              <Badge text="Category" color="gray" type="filled" size="sm" />
+              <Badge text={category} color="gray" type="filled" size="sm" />
               <Badge
                 text="New"
                 color={"#6D0DD3"}
@@ -88,8 +95,8 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
             <CircularProgress
               size={112}
               strokeWidth={10}
-              text={`20%`}
-              progressPercent={20}
+              text={`${progressPercent}%`}
+              progressPercent={progressPercent}
               color={"#6D0DD3"}
               bgColor={"rgba(109, 13, 211, 0.2)"}
               showGlow
@@ -101,6 +108,7 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
             //text="Add"
             size="lg"
             variant="outline"
+            onPress={onAddPress}
             className="w-1/2 rounded-xl border border-[#6D0DD3] bg-[#6D0DD3]/20"
           >
             <Icon as={Plus} className="text-[#6D0DD3] size-5" />
@@ -109,6 +117,7 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
           <Button
             size="lg"
             variant="outline"
+            onPress={onDetailsPress}
             className="w-1/2 rounded-xl border border-[#6D0DD3] "
           >
             <Icon as={Info} className="text-[#6D0DD3] size-5" />
@@ -125,10 +134,10 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
       <View style={{ flexDirection: "row", gap: 20, width: "100%" }}>
         <View style={{ width: "50%" }}>
           <View style={{ flexDirection: "row", gap: 10, marginBottom: 10 }}>
-            <Badge text="Category" color="gray" type="filled" size="sm" />
+            <Badge text={category} color="gray" type="filled" size="sm" />
             <Badge
               text="In Progress"
-              color={inProgress.p100}
+              color={"#f59e0b"}
               iconLeft={"loader"}
               type="ghost"
               size="sm"
@@ -144,10 +153,10 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
           <CircularProgress
             size={112}
             strokeWidth={10}
-            text={`20%`}
-            progressPercent={20}
-            color={inProgress.p100}
-            bgColor={inProgress.p20}
+            text={`${progressPercent}%`}
+            progressPercent={progressPercent}
+            color={"#f59e0b"}
+            bgColor={"rgba(245, 158, 11, 0.2)"}
             showGlow
           />
         </View>
@@ -157,18 +166,20 @@ export default function GoalCardLg({ title, status }: GoalLgProps) {
           //text="Add"
           size="lg"
           variant="outline"
-          className="w-1/2 rounded-xl border border-inProgress bg-inProgress/20"
+          onPress={onAddPress}
+          className="w-1/2 rounded-xl border border-[#f59e0b] bg-[#f59e0b]/20"
         >
-          <Icon as={Plus} className="text-inProgress size-5" />
-          <Text className="text-inProgress text-md ">Add</Text>
+          <Icon as={Plus} className="text-[#f59e0b] size-5" />
+          <Text className="text-[#f59e0b] text-md ">Add</Text>
         </Button>
         <Button
           size="lg"
           variant="outline"
-          className="w-1/2 rounded-xl border border-inProgress"
+          onPress={onDetailsPress}
+          className="w-1/2 rounded-xl border border-[#f59e0b]"
         >
-          <Icon as={Info} className="text-inProgress size-5" />
-          <Text className="text-inProgress text-md">Details</Text>
+          <Icon as={Info} className="text-[#f59e0b] size-5" />
+          <Text className="text-[#f59e0b] text-md">Details</Text>
         </Button>
       </View>
     </View>

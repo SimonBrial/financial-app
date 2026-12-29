@@ -678,10 +678,16 @@ export default function CustomTabBar({
 
     switch (action) {
       case "Manual":
-        router.push("/transaction/form");
+        router.push({
+          pathname: "/transaction/form",
+          params: { type: "transaction" },
+        });
         break;
       case "Category":
-        router.navigate({ pathname: "/transactions", params: { screen: "Categories" } });
+        router.push({
+          pathname: "/transaction/form",
+          params: { type: "category" },
+        });
         break;
       case "Insight":
         router.navigate({ pathname: "/transactions", params: { screen: "Insight" } });
@@ -782,9 +788,9 @@ const stylesTabs = StyleSheet.create({
     elevation: 4,
   },
   blueButtonShadow: {
-    shadowColor: "#0066FF",
+    shadowColor: "#000000",
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
+    shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 6,
   },

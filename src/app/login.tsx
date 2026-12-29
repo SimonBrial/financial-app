@@ -3,13 +3,13 @@ import {
   ScrollView,
   StyleSheet,
   StatusBar,
-  TextInput,
   TouchableOpacity,
   Pressable,
   Platform,
   View,
   Text,
 } from "react-native";
+import InputText from "@/components/ui/input-text";
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
@@ -68,9 +68,6 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
-  const [focusedField, setFocusedField] = useState<"email" | "password" | null>(
-    null,
-  );
 
   const handleLogin = () => {
     if (email.trim() !== "" && password !== "") {
@@ -87,7 +84,6 @@ export default function Login() {
   const inputBorder = isDark
     ? "rgba(0, 109, 255, 0.35)"
     : "rgba(0, 86, 210, 0.25)";
-  const inputBorderFocused = theme.t100;
   const dividerColor = isDark
     ? "rgba(255, 255, 255, 0.2)"
     : "rgba(107, 114, 128, 0.3)";
@@ -151,66 +147,32 @@ export default function Login() {
             </View>
 
             {/* Campo Email */}
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: textPrimary }]}>Email</Text>
-              <View
-                style={[
-                  styles.inputContainer,
-                  {
-                    backgroundColor: inputBg,
-                    borderColor:
-                      focusedField === "email"
-                        ? inputBorderFocused
-                        : inputBorder,
-                  },
-                ]}
-              >
+            <InputText
+              label="Email"
+              placeholder="Enter your email"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              containerStyle={styles.fieldGroup}
+              leftIcon={
                 <Mail size={18} color={placeholderColor} strokeWidth={1.8} />
-                <TextInput
-                  style={[styles.input, { color: textPrimary }]}
-                  placeholder="Enter your email"
-                  placeholderTextColor={placeholderColor}
-                  value={email}
-                  onChangeText={setEmail}
-                  onFocus={() => setFocusedField("email")}
-                  onBlur={() => setFocusedField(null)}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  accessibilityLabel="Email"
-                />
-              </View>
-            </View>
+              }
+            />
 
             {/* Campo Password */}
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: textPrimary }]}>
-                Password
-              </Text>
-              <View
-                style={[
-                  styles.inputContainer,
-                  {
-                    backgroundColor: inputBg,
-                    borderColor:
-                      focusedField === "password"
-                        ? inputBorderFocused
-                        : inputBorder,
-                  },
-                ]}
-              >
+            <InputText
+              label="Password"
+              placeholder="Enter your password"
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry={!showPassword}
+              containerStyle={styles.fieldGroup}
+              leftIcon={
                 <Lock size={18} color={placeholderColor} strokeWidth={1.8} />
-                <TextInput
-                  style={[styles.input, { color: textPrimary }]}
-                  placeholder="Enter your password"
-                  placeholderTextColor={placeholderColor}
-                  value={password}
-                  onChangeText={setPassword}
-                  onFocus={() => setFocusedField("password")}
-                  onBlur={() => setFocusedField(null)}
-                  secureTextEntry={!showPassword}
-                  accessibilityLabel="Password"
-                />
+              }
+              rightIcon={
                 <TouchableOpacity
                   onPress={() => setShowPassword((prev) => !prev)}
                   hitSlop={10}
@@ -224,8 +186,8 @@ export default function Login() {
                     <EyeOff size={19} color={textSecondary} strokeWidth={1.8} />
                   )}
                 </TouchableOpacity>
-              </View>
-            </View>
+              }
+            />
 
             {/* Fila Remember me + Forgot Password */}
             <View style={styles.optionsRow}>

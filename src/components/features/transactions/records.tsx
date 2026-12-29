@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import calendar from "dayjs/plugin/calendar";
 import "dayjs/locale/en";
 import { Text } from "@/components/ui/text";
+import { TAB_BAR_BOTTOM_SPACER } from "@/components/layout/global-container";
 
 // Esta configuración se hace una sola vez en el archivo principal de tu app
 dayjs.extend(calendar);
@@ -106,8 +107,9 @@ export default function Records() {
             {getFriendlyDate(title)}
           </Typography> */
         // 4. LA SOLUCIÓN AL CORTE: Espacio extra al final de la lista
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={{
-          paddingBottom: 10, // Ajusta este valor (80, 100, 120) según el alto de tu menú inferior
+          paddingBottom: TAB_BAR_BOTTOM_SPACER,
           backgroundColor: "transparent",
         }}
         // Opcional: Hace que las fechas se queden pegadas arriba mientras haces scroll

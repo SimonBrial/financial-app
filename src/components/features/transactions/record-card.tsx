@@ -100,7 +100,13 @@ export default function RecordCard({
             {title}
           </Typography>
           <View style={{ flexDirection: "column", gap: sizes.xxs }}>
-            <View style={{ flexDirection: "row", gap: sizes.xs }}>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: sizes.xs,
+              }}
+            >
               <Badge
                 text={category}
                 type="filled"

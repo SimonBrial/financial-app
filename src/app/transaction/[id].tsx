@@ -6,8 +6,12 @@ import {
   Alert,
   ActivityIndicator,
   Modal,
-  TextInput,
+  KeyboardAvoidingView,
+  Platform,
+  Keyboard,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import InputText from "@/components/ui/input-text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTransactionStore } from "../../stores/useTransactionStore";
 import useTheme from "../../hooks/useTheme";
@@ -65,6 +69,7 @@ const modalItems: {
 export default function TransactionDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { transactions } = useTransactionStore();
   const { sizes, globalStyles, theme } = useTheme();
 
@@ -96,11 +101,6 @@ export default function TransactionDetails() {
   const handleSheetChanges = useCallback((index: number) => {
     console.log("handleSheetChanges", index);
   }, []);
-
-  const snapPoints = useMemo(() => {
-    if (modalType === "actions") return ["50%", "75%"];
-    return ["40%"];
-  }, [modalType]);
 
   const handleUseCurrentLocation = async () => {
     bottomSheetModalRef.current?.dismiss();
@@ -526,15 +526,21 @@ export default function TransactionDetails() {
 
       <BottomSheetModal
         ref={bottomSheetModalRef}
-        index={0}
-        snapPoints={snapPoints}
+        enableDynamicSizing={true}
+        enableOverDrag={false}
+        enablePanDownToClose={true}
         onChange={handleSheetChanges}
         backdropComponent={renderBackdrop}
         backgroundStyle={{ backgroundColor: "#100F14" }}
         handleIndicatorStyle={{ backgroundColor: "rgba(255,255,255,0.5)" }}
       >
         {modalType === "addLocation" ? (
-          <BottomSheetView style={styles.contentContainer}>
+          <BottomSheetView
+            style={[
+              styles.contentContainer,
+              { paddingBottom: Math.max(insets.bottom + 16, 28) },
+            ]}
+          >
             <Typography
               fontSize={sizes.lg}
               txtWhite
@@ -568,7 +574,12 @@ export default function TransactionDetails() {
             />
           </BottomSheetView>
         ) : modalType === "editLocation" ? (
-          <BottomSheetView style={styles.contentContainer}>
+          <BottomSheetView
+            style={[
+              styles.contentContainer,
+              { paddingBottom: Math.max(insets.bottom + 16, 28) },
+            ]}
+          >
             <Typography
               fontSize={sizes.lg}
               txtWhite
@@ -602,7 +613,12 @@ export default function TransactionDetails() {
             />
           </BottomSheetView>
         ) : (
-          <BottomSheetView style={styles.contentContainer}>
+          <BottomSheetView
+            style={[
+              styles.contentContainer,
+              { paddingBottom: Math.max(insets.bottom + 16, 28) },
+            ]}
+          >
             <Typography
               fontSize={sizes.lg}
               txtWhite
@@ -659,36 +675,29 @@ export default function TransactionDetails() {
         transparent={false}
         onRequestClose={() => setIsMapFullscreen(false)}
       >
-        <View style={{ flex: 1, backgroundColor: "#100F14" }}>
+        <KeyboardAvoidingView
+          style={{ flex: 1, backgroundColor: "#100F14" }}
+          behavior={Platform.OS === "ios" ? "padding" : undefined}
+        >
           {/* Search Bar Overlay */}
           <View
             style={{
               position: "absolute",
-              top: 50,
+              top: Math.max(insets.top + 12, 50),
               left: 20,
               right: 20,
               zIndex: 100,
-              flexDirection: "row",
-              alignItems: "center",
-              backgroundColor: "rgba(30,30,30,0.9)",
-              borderRadius: 12,
-              paddingHorizontal: 12,
-              paddingVertical: 10,
-              borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.1)",
             }}
           >
-            <Icon
-              name="search"
-              library="Ionicons"
-              size={20}
-              color="#888"
-              variant="light"
-            />
-            <TextInput
+            <InputText
+              iconName="search"
+              iconLibrary="Ionicons"
               placeholder="Search address or place..."
-              placeholderTextColor="#888"
-              style={{ flex: 1, marginLeft: 10, color: "white", fontSize: 16 }}
+              accessibilityLabel="Search address or place"
+              returnKeyType="search"
+              clearButtonMode="while-editing"
+              onSubmitEditing={() => Keyboard.dismiss()}
+              size="md"
             />
           </View>
 
@@ -705,7 +714,7 @@ export default function TransactionDetails() {
           <View
             style={{
               position: "absolute",
-              bottom: 40,
+              bottom: Math.max(insets.bottom + 16, 32),
               left: 20,
               right: 20,
               zIndex: 100,
@@ -744,7 +753,7 @@ export default function TransactionDetails() {
               containerStyle={{ flex: 1 }}
             />
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
       <LocationBottomSheet
         sheetRef={locationSheetRef}
@@ -820,8 +829,8 @@ const styles = StyleSheet.create({
     borderColor: "rgba(255, 255, 255, 0.1)",
   },
   contentContainer: {
-    flex: 1,
     alignItems: "center",
-    paddingVertical: 15,
+    paddingHorizontal: 20,
+    paddingTop: 12,
   },
 });
